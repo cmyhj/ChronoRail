@@ -1433,7 +1433,12 @@
         {
           "version": "1.0",
           "name": "全球公测",
-          "startDate": "2026-12-14"
+          "startDate": "2026-12-14",
+          "livestream": {
+            "name": "公测前瞻特别节目",
+            "startAt": "2026-12-05T19:00:00+08:00",
+            "officialUrl": "https://live.bilibili.com/1722167546"
+          }
         }
       ]
     },
