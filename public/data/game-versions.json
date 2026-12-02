@@ -8,6 +8,12 @@
         {
           "version": "7.2",
           "name": "坏灭肇始之时",
+          "livestream": {
+            "version": "7.3",
+            "name": "她所眷爱的世界",
+            "startAt": "2026-12-04T20:00:00+08:00",
+            "officialUrl": "https://live.bilibili.com/21987615"
+          },
           "startDate": "2026-11-04",
           "endDate": "2026-12-16",
           "banners": [
