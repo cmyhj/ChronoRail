@@ -1311,7 +1311,13 @@
               "startDate": "2026-11-26",
               "endDate": "2026-12-17"
             }
-          ]
+          ],
+          "livestream": {
+            "version": "1.6",
+            "name": "绯愿的终幕曲",
+            "startAt": "2026-12-09T19:30:00+08:00",
+            "officialUrl": "https://space.bilibili.com/3546636978489848/dynamic"
+          }
         },
         {
           "version": "1.4",
