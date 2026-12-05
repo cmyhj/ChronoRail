@@ -6,6 +6,44 @@
       "gameName": "原神",
       "versions": [
         {
+          "version": "7.3",
+          "name": "她所眷爱的世界",
+          "startDate": "2026-12-16",
+          "endDate": "2027-01-27",
+          "banners": [
+            {
+              "name": "上半卡池「极夜初晓时」",
+              "character": "安娜丝塔夏(冰)",
+              "startDate": "2026-12-16",
+              "endDate": "2027-01-06"
+            },
+            {
+              "name": "上半卡池「奉星执仪」",
+              "character": "达妮卡(雷)",
+              "startDate": "2026-12-16",
+              "endDate": "2027-01-06"
+            }
+          ],
+          "dateEstimation": {
+            "pending": true,
+            "fields": [
+              "endDate",
+              "banners.0.endDate",
+              "banners.1.endDate"
+            ],
+            "basis": "版本名与上线日 2026-12-16 为官方明示：《原神》7.3版本「她所眷爱的世界」活动汇总（原神官方HoYoLAB账号 post 47663960，2026-12-04 20:55）正文写「将于2026年12月16日上线」，并与官方B站《7.3版本「她所眷爱的世界」前瞻特别节目》视频简介（BV1X4kpz3EHV，原神官方账号）一致。两个角色活动祈愿名「极夜初晓时」「奉星执仪」及二者均随12/16版本更新开启，出自官方《7.3版本活动日历》（post 47665080）长图；角色为官方角色介绍（post 47339559 安娜丝塔夏·霜冕昭苏·神之心冰；post 47351623 达妮卡·冬宫侍影·星之楔雷），活动日历中两个祈愿各配其头像。结束日暂估：该游戏最近9个版本（5.3-7.2）总周期均为42天，众数42，12-16+42=2027-01-27（周三，与本游戏更新日一致）；上半分界沿用该游戏42天版本固定21天半程，12-16+21=2027-01-06（周三）。下半为复刻祈愿，官方尚未公布名单，未写入。",
+            "sources": [
+              "https://www.hoyolab.com/article/47663960",
+              "https://www.hoyolab.com/article/47665080",
+              "https://www.hoyolab.com/article/47339559",
+              "https://www.hoyolab.com/article/47351623",
+              "https://www.bilibili.com/video/BV1X4kpz3EHV"
+            ],
+            "estimatedAt": "2026-12-05",
+            "lastCheckedAt": "2026-12-05"
+          }
+        },
+        {
           "version": "7.2",
           "name": "坏灭肇始之时",
           "livestream": {

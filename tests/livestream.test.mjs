@@ -316,7 +316,10 @@ test('yihuan 1.5 release record replaces the consumed preview', async () => {
   assert.ok(record, 'official 1.5 record is written after the preview aired');
   assert.equal(record.name, '致电，空想迷数');
   assert.equal(record.startDate, '2026-11-05');
-  assert.ok(!info.versions.some(v => v.livestream), 'consumed preview is no longer pending');
+  assert.ok(
+    !info.versions.some(v => v.livestream && v.livestream.version === '1.5'),
+    'consumed preview is no longer pending',
+  );
   const upper = record.banners.find(b => b.name === '上半卡池');
   const lower = record.banners.find(b => b.name === '下半卡池');
   assert.match(upper.character, /曳尔沐/);
