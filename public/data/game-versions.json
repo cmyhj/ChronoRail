@@ -1520,10 +1520,18 @@
       "gameName": "白银之城",
       "versions": [
         {
+          "version": "特殊版本",
+          "name": "旧愿与新雪",
+          "startDate": "2027-01-25",
+          "endDate": "2027-02-18"
+        },
+        {
           "version": "1.0",
-          "name": "全球公测",
+          "name": "焚尽灰姑娘",
           "startDate": "2026-12-14",
+          "endDate": "2027-01-25",
           "livestream": {
+            "version": "1.0",
             "name": "公测前瞻特别节目",
             "startAt": "2026-12-05T19:00:00+08:00",
             "officialUrl": "https://live.bilibili.com/1722167546"
