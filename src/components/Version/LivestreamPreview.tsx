@@ -72,9 +72,12 @@ export function LivestreamPreview({ games, versions, scope = 'homepage' }: {
 }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    if (scope === 'detail') return;
+    const update = () => setNow(Date.now());
+    update();
+    const timer = window.setInterval(update, 60_000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [scope]);
 
   const upcoming = games.flatMap(game =>
     (scope === 'homepage'

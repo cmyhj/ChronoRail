@@ -81,32 +81,31 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(({
   );
 
   const bannerGroups = React.useMemo(() => {
-    const groups: number[][] = [];
-    const processed = new Set<number>();
+    const sorted = visibleBanners
+      .map((banner, index) => ({
+        index,
+        start: dayjs(banner.startDate).diff(dateRange.start, 'day'),
+        end: dayjs(banner.endDate).diff(dateRange.start, 'day'),
+      }))
+      .sort((a, b) => a.start - b.start || a.index - b.index);
+    const groups: { indices: number[]; start: number; end: number }[] = [];
+    const active: typeof groups = [];
 
-    visibleBanners.forEach((banner, i) => {
-      if (processed.has(i)) return;
-      const group = [i];
-      processed.add(i);
+    for (const banner of sorted) {
+      let group: (typeof groups)[number] | undefined;
+      for (let index = active.length - 1; index >= 0; index--) {
+        if (active[index].end <= banner.start) active.splice(index, 1);
+      }
+      group = active.find(candidate => banner.start < candidate.end && banner.end > candidate.start);
+      if (!group) {
+        group = { indices: [], start: banner.start, end: banner.end };
+        groups.push(group);
+        active.push(group);
+      }
+      group.indices.push(banner.index);
+    }
 
-      const start = dayjs(banner.startDate).diff(dateRange.start, 'day');
-      const end = dayjs(banner.endDate).diff(dateRange.start, 'day');
-
-      visibleBanners.forEach((other, j) => {
-        if (i === j || processed.has(j)) return;
-        const otherStart = dayjs(other.startDate).diff(dateRange.start, 'day');
-        const otherEnd = dayjs(other.endDate).diff(dateRange.start, 'day');
-
-        if (start < otherEnd && end > otherStart) {
-          group.push(j);
-          processed.add(j);
-        }
-      });
-
-      groups.push(group);
-    });
-
-    return groups;
+    return groups.map(group => group.indices);
   }, [visibleBanners, dateRange]);
 
   const color = game.color || gameColors[game.id] || '#6366f1';

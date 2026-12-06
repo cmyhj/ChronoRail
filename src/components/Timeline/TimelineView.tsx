@@ -30,26 +30,32 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
     const loadData = async () => {
       const bannerMap: Record<string, Banner[]> = {};
       const remote: Version[] = [];
-      for (const game of games) {
-        const banners = await mihoyoService.fetchBanners(game.id);
-        bannerMap[game.id] = banners;
+      let nextIndex = 0;
+      const worker = async () => {
+        while (!cancelled && nextIndex < games.length) {
+          const game = games[nextIndex++];
+          const banners = await mihoyoService.fetchBanners(game.id);
+          const history = await mihoyoService.fetchVersionHistory(game.id);
+          if (cancelled) return;
+          bannerMap[game.id] = banners;
 
-        const history = await mihoyoService.fetchVersionHistory(game.id);
-        for (const v of history) {
-          remote.push({
-            id: `remote-${game.id}-${v.version}`,
-            gameId: game.id,
-            version: v.version,
-            name: v.name,
-            startDate: v.startDate,
-            endDate: v.endDate,
-            livestream: v.livestream,
-            isAutoFetched: true,
-            createdAt: '',
-            updatedAt: '',
-          });
+          for (const v of history) {
+            remote.push({
+              id: `remote-${game.id}-${v.version}`,
+              gameId: game.id,
+              version: v.version,
+              name: v.name,
+              startDate: v.startDate,
+              endDate: v.endDate,
+              livestream: v.livestream,
+              isAutoFetched: true,
+              createdAt: '',
+              updatedAt: '',
+            });
+          }
         }
-      }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, games.length) }, worker));
       if (!cancelled) {
         setAllBanners(bannerMap);
         setRemoteVersions(remote);

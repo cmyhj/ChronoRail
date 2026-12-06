@@ -38,11 +38,17 @@ export const UpcomingHero: React.FC<UpcomingHeroProps> = ({
 }) => {
   const upcoming = useMemo(() => {
     const today = dayjs().format('YYYY-MM-DD');
+    const versionsByGame = new Map<string, Version[]>();
+    for (const version of versions) {
+      const group = versionsByGame.get(version.gameId);
+      if (group) group.push(version);
+      else versionsByGame.set(version.gameId, [version]);
+    }
 
     return games
       .map((game): UpcomingItem => {
         const banners = allBanners[game.id] || [];
-        const gameVersions = versions.filter((v) => v.gameId === game.id);
+        const gameVersions = versionsByGame.get(game.id) || [];
 
         // Find the next upcoming banner（含今天新开的卡池，不要漏掉今天开放的）
         const futureBanners = banners
