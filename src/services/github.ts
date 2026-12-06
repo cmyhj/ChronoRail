@@ -8,28 +8,34 @@ const GITHUB_API_BASE = 'https://api.github.com';
  */
 export const githubService = {
   /**
-   * 获取当前配置
+   * 读取当前保存的 GitHub 配置。
+   *
+   * @returns GitHub 配置；尚未配置或读取失败时返回 `null`。
    */
   getConfig(): GitHubConfig | null {
     return storage.getGitHubConfig();
   },
 
   /**
-   * 保存配置
+   * 保存 GitHub 连接配置。
+   *
+   * @param config - 包含令牌、仓库信息及数据文件路径的配置。
    */
   saveConfig(config: GitHubConfig): void {
     storage.saveGitHubConfig(config);
   },
 
   /**
-   * 清除配置
+   * 清除本地保存的 GitHub 连接配置。
    */
   clearConfig(): void {
     storage.clearGitHubConfig();
   },
 
   /**
-   * 检查是否已配置
+   * 检查 GitHub 令牌、仓库所有者和仓库名是否均已配置。
+   *
+   * @returns 必需配置齐全时返回 `true`，否则返回 `false`。
    */
   isConfigured(): boolean {
     const config = this.getConfig();
@@ -37,7 +43,10 @@ export const githubService = {
   },
 
   /**
-   * 获取文件内容
+   * 从已配置仓库读取文本文件及其当前提交 SHA。
+   *
+   * @param path - 相对于仓库根目录的文件路径。
+   * @returns 文件内容和 SHA；未配置、文件不存在或请求失败时返回 `null`。
    */
   async getFile(path: string): Promise<{ content: string; sha: string } | null> {
     const config = this.getConfig();
@@ -73,7 +82,12 @@ export const githubService = {
   },
 
   /**
-   * 创建或更新文件
+   * 在已配置仓库中创建文件，或根据 SHA 更新已有文件。
+   *
+   * @param path - 相对于仓库根目录的文件路径。
+   * @param content - 要写入的 UTF-8 文本内容。
+   * @param sha - 已有文件的当前 SHA；省略时尝试创建新文件。
+   * @returns GitHub 接受请求时返回 `true`，否则返回 `false`。
    */
   async upsertFile(path: string, content: string, sha?: string): Promise<boolean> {
     const config = this.getConfig();
@@ -110,7 +124,9 @@ export const githubService = {
   },
 
   /**
-   * 从GitHub同步数据到本地
+   * 读取 GitHub 配置路径中的数据文件并覆盖到本地存储。
+   *
+   * @returns 成功读取并保存时返回 `true`；配置缺失、文件不存在或任一环节失败时返回 `false`。
    */
   async syncFromGitHub(): Promise<boolean> {
     try {
@@ -130,7 +146,9 @@ export const githubService = {
   },
 
   /**
-   * 从本地同步数据到GitHub
+   * 将本地游戏与版本数据写入 GitHub 配置路径对应的文件。
+   *
+   * @returns 配置有效且写入成功时返回 `true`，否则返回 `false`。
    */
   async syncToGitHub(): Promise<boolean> {
     try {
@@ -152,7 +170,9 @@ export const githubService = {
   },
 
   /**
-   * 测试GitHub连接
+   * 请求已配置仓库的基本信息，验证 GitHub 连接是否可用。
+   *
+   * @returns 包含成功状态和中文说明的连接检查结果。
    */
   async testConnection(): Promise<{ success: boolean; message: string }> {
     const config = this.getConfig();

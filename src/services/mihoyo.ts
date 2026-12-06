@@ -33,7 +33,10 @@ interface GameData {
  */
 export const mihoyoService = {
   /**
-   * 获取游戏卡池信息（当前版本 + 最近一个未来版本）
+   * 获取指定游戏当前版本与最近一个未来版本的角色卡池。
+   *
+   * @param gameId - 预置游戏 ID。
+   * @returns 两个版本的角色卡池列表；游戏不存在或读取失败时返回空数组。
    */
   async fetchBanners(gameId: string): Promise<Banner[]> {
     try {
@@ -65,7 +68,10 @@ export const mihoyoService = {
   },
 
   /**
-   * 获取游戏版本历史（所有版本，按开始日期降序）
+   * 获取指定游戏的全部有效版本，并按开始日期降序排列。
+   *
+   * @param gameId - 预置游戏 ID。
+   * @returns 版本历史；游戏不存在或读取失败时返回空数组。
    */
   async fetchVersionHistory(gameId: string): Promise<GameVersion[]> {
     try {
@@ -82,7 +88,10 @@ export const mihoyoService = {
   },
 
   /**
-   * 获取数据（带缓存，首次带时间戳破坏浏览器缓存）
+   * 获取版本数据文件，并在页面生命周期内复用首次成功读取的缓存。
+   *
+   * @returns 已过滤已下架预置游戏的全部版本数据。
+   * @throws 当网络请求或响应处理失败时抛出错误，由调用方决定兜底行为。
    */
   async fetchData(): Promise<GameData> {
     if (cachedData) return cachedData;
