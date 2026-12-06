@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -27,6 +27,7 @@ export const Modal: React.FC<ModalProps> = ({
   showCloseButton = true,
 }) => {
   const modalRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -36,13 +37,17 @@ export const Modal: React.FC<ModalProps> = ({
     };
 
     if (isOpen) {
+      const previousOverflow = document.body.style.overflow;
       document.addEventListener('mousedown', handleClickOutside);
       document.body.style.overflow = 'hidden';
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside);
+        document.body.style.overflow = previousOverflow;
+      };
     }
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
-      document.body.style.overflow = 'unset';
     };
   }, [isOpen, onClose]);
 
@@ -68,10 +73,13 @@ export const Modal: React.FC<ModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm animate-overlay-in">
       <div
         ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         className={`relative w-full ${sizeClasses[size]} bg-panel border border-line md:rounded-xl shadow-2xl animate-modal-in md:max-h-[85vh] max-h-[90vh] rounded-t-xl md:rounded-t-xl`}
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-line sticky top-0 bg-panel z-10">
-          <h2 className="text-[15px] font-semibold text-fg">{title}</h2>
+          <h2 id={titleId} className="text-[15px] font-semibold text-fg">{title}</h2>
           {showCloseButton && (
             <button
               onClick={onClose}

@@ -65,7 +65,7 @@ export function useVersions(gameId?: string) {
       if (!history.length) return { added: 0, updated: 0 };
 
       // 直接从 storage 读取最新数据，避免闭包捕获旧 state
-      const currentVersions = gameId ? versionService.getByGameId(gameId) : versionService.getAll();
+      const currentVersions = versionService.getByGameId(targetGameId);
       let added = 0;
       let updated = 0;
 
@@ -114,7 +114,7 @@ export function useVersions(gameId?: string) {
     } catch {
       return { added: 0, updated: 0 };
     }
-  }, [gameId, loadVersions]);
+  }, [loadVersions]);
 
   return {
     versions,

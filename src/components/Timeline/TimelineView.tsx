@@ -61,14 +61,15 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
 
   const mergedVersions = useMemo(() => {
     const localKeys = new Set(versions.map((v) => `${v.gameId}:${v.version}`));
+    const remoteLivestreams = new Map(
+      remoteVersions.map((v) => [`${v.gameId}:${v.version}`, v.livestream])
+    );
     const remoteOnly = remoteVersions.filter(
       (v) => !localKeys.has(`${v.gameId}:${v.version}`)
     );
     return [...versions.map(v => ({
       ...v,
-      livestream: v.livestream ?? remoteVersions.find(
-        remote => remote.gameId === v.gameId && remote.version === v.version
-      )?.livestream,
+      livestream: v.livestream ?? remoteLivestreams.get(`${v.gameId}:${v.version}`),
     })), ...remoteOnly];
   }, [versions, remoteVersions]);
 

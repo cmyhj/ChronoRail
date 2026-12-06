@@ -31,7 +31,15 @@ export const VersionBlock: React.FC<VersionBlockProps> = ({
     <div
       className="absolute top-0 h-full cursor-pointer group/version"
       style={style}
+      role="button"
+      tabIndex={0}
       onClick={onClick}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onClick?.();
+        }
+      }}
     >
       <WobbleCard
         containerClassName={`

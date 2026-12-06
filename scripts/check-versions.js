@@ -14,9 +14,12 @@
  * - 米哈游游戏的日期直接从API获取，其他游戏需要手动维护
  */
 
-const https = require('https');
-const fs = require('fs');
-const path = require('path');
+import https from 'node:https';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // 数据文件路径
 const DATA_FILE = path.join(__dirname, '../public/data/game-versions.json');
@@ -46,16 +49,45 @@ const MIHOYO_GAMES = [
 
 function fetchUrl(url) {
   return new Promise((resolve, reject) => {
-    https.get(url, {
+    const request = https.get(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
       }
     }, (res) => {
+      if (res.statusCode < 200 || res.statusCode >= 300) {
+        res.resume();
+        reject(new Error(`HTTP ${res.statusCode}`));
+        return;
+      }
       let data = '';
       res.on('data', (chunk) => data += chunk);
       res.on('end', () => resolve(data));
-    }).on('error', reject);
+      res.on('error', reject);
+    });
+    request.setTimeout(15000, () => request.destroy(new Error('Request timed out')));
+    request.on('error', reject);
   });
+}
+
+export function compareVersions(left, right) {
+  const leftParts = String(left).split('.');
+  const rightParts = String(right).split('.');
+  const length = Math.max(leftParts.length, rightParts.length);
+  let numeric = true;
+
+  for (let index = 0; index < length; index++) {
+    const leftValue = leftParts[index] ?? '0';
+    const rightValue = rightParts[index] ?? '0';
+    const leftPart = /^\d+$/.test(leftValue) ? Number(leftValue) : NaN;
+    const rightPart = /^\d+$/.test(rightValue) ? Number(rightValue) : NaN;
+    if (!Number.isFinite(leftPart) || !Number.isFinite(rightPart)) {
+      numeric = false;
+      continue;
+    }
+    if (leftPart !== rightPart) return leftPart - rightPart;
+  }
+
+  return numeric ? 0 : String(left).localeCompare(String(right));
 }
 
 async function fetchMihoyoGame(game) {
@@ -86,8 +118,8 @@ async function fetchMihoyoGame(game) {
       }
     }
 
-    // 按版本号降序排序
-    versions.sort((a, b) => parseFloat(b.version) - parseFloat(a.version));
+    // 按版本号分段数值降序排序，避免 1.10 被误判为小于 1.9
+    versions.sort((a, b) => compareVersions(b.version, a.version));
     
     return {
       gameId: game.id,
@@ -114,10 +146,10 @@ function loadExistingOtherGames() {
       }
     }
     
-    return otherGames;
+    return { otherGames, existingGames: data.games };
   } catch (e) {
     console.log('数据文件不存在或无法读取，将创建新文件');
-    return {};
+    return { otherGames: {}, existingGames: {} };
   }
 }
 
@@ -126,8 +158,8 @@ async function main() {
   console.log('时间:', new Date().toISOString());
   console.log('');
 
-  // 读取现有的其他游戏数据
-  const otherGames = loadExistingOtherGames();
+  // 读取现有的其他游戏数据，并保留抓取失败游戏的上一份已知数据
+  const { otherGames, existingGames } = loadExistingOtherGames();
   console.log(`已加载 ${Object.keys(otherGames).length } 个手动维护游戏的数据\n`);
 
   const results = {
@@ -148,6 +180,9 @@ async function main() {
       console.log(`    周期: ${latest.startDate} ~ ${latest.endDate}`);
     } else {
       console.log(`  ✗ 获取失败`);
+      if (existingGames[game.id]) {
+        results.games[game.id] = existingGames[game.id];
+      }
     }
   }
 
@@ -164,4 +199,9 @@ async function main() {
   console.log(`共 ${Object.keys(results.games).length} 个游戏`);
 }
 
-main().catch(console.error);
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

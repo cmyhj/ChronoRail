@@ -14,6 +14,7 @@ import { useGames } from './hooks/useGames';
 import { useVersions } from './hooks/useVersions';
 import { useResponsive } from './hooks/useResponsive';
 import type { Game, Version, GameFormData, VersionFormData } from './types';
+import type { GameId } from './utils/parser';
 
 const App: React.FC = () => {
   const { isMobile } = useResponsive();
@@ -75,7 +76,7 @@ const App: React.FC = () => {
   );
 
   const handleAddPresetGame = useCallback(
-    (gameId: string) => {
+    (gameId: GameId) => {
       addPresetGame(gameId);
     },
     [addPresetGame]

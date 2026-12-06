@@ -28,7 +28,9 @@ const HIDDEN_GAMES_KEY = 'chronorail_hidden_games';
 
 /** 预置里标记为 hidden 的游戏 ID（作为默认隐藏集合） */
 function getDefaultHiddenIds(): string[] {
-  return Object.values(GAME_CONFIGS).filter(config => config.hidden).map(config => config.id);
+  return Object.values(GAME_CONFIGS)
+    .filter(config => 'hidden' in config && config.hidden)
+    .map(config => config.id);
 }
 
 /** 读取用户设置的隐藏集合；没有记录时回落到预置默认值 */
@@ -51,7 +53,11 @@ function loadHiddenIds(): string[] {
 function getDeletedPresets(): string[] {
   try {
     const data = localStorage.getItem(DELETED_PRESETS_KEY);
-    return data ? JSON.parse(data) : [];
+    if (!data) return [];
+    const parsed: unknown = JSON.parse(data);
+    return Array.isArray(parsed)
+      ? parsed.filter((id): id is string => typeof id === 'string')
+      : [];
   } catch {
     return [];
   }

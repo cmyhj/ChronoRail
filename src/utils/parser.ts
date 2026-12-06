@@ -10,7 +10,7 @@ export interface GameConfig {
 }
 
 // 所有支持的游戏配置
-export const GAME_CONFIGS: Record<string, GameConfig> = {
+export const GAME_CONFIGS = {
   // 米哈游游戏
   genshin: {
     id: 'genshin',
@@ -107,7 +107,7 @@ export const GAME_CONFIGS: Record<string, GameConfig> = {
     color: '#e4b85f',
     icon: 'petitplanet',
   },
-};
+} satisfies Record<string, GameConfig>;
 
 // 所有游戏ID类型
 export type GameId = keyof typeof GAME_CONFIGS;
