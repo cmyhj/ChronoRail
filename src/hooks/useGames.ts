@@ -1,7 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import type { Game, GameFormData } from '../types';
 import { gameService } from '../services/storage';
-import { GAME_CONFIGS } from '../utils/parser';
+import { GAME_CONFIGS, resolvePresetColor } from '../utils/parser';
 import type { GameId } from '../utils/parser';
 
 // 默认预置游戏列表（显示在侧边栏，同时决定排序）
@@ -79,22 +79,30 @@ function saveDeletedPreset(id: string): void {
  */
 function initializePresetGames(): void {
   const existingGames = gameService.getAll();
-  const existingIds = existingGames.map(g => g.id);
   const deletedPresets = getDeletedPresets();
   
   for (const gameId of DEFAULT_PRESET_GAMES) {
-    if (!existingIds.includes(gameId) && !deletedPresets.includes(gameId)) {
-      const config = GAME_CONFIGS[gameId];
-      if (config) {
-        gameService.add({
-          id: config.id,
-          name: config.name,
-          icon: config.icon,
-          color: config.color,
-          autoFetch: config.autoFetch,
-          fetchSource: config.autoFetch ? 'mihoyo' : 'manual',
-        });
+    if (deletedPresets.includes(gameId)) continue;
+
+    const existingGame = existingGames.find((game) => game.id === gameId);
+    if (existingGame) {
+      const color = resolvePresetColor(gameId, existingGame.color);
+      if (color !== existingGame.color) {
+        gameService.update(gameId, { color });
       }
+      continue;
+    }
+
+    const config = GAME_CONFIGS[gameId];
+    if (config) {
+      gameService.add({
+        id: config.id,
+        name: config.name,
+        icon: config.icon,
+        color: config.color,
+        autoFetch: config.autoFetch,
+        fetchSource: config.autoFetch ? 'mihoyo' : 'manual',
+      });
     }
   }
 }

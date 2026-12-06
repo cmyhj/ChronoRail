@@ -9,7 +9,7 @@ const { storage, dataService, gameService } = await server.ssrLoadModule('/src/s
 const { isRetiredIdentity, removeRetiredPresets } = await server.ssrLoadModule('/src/utils/retiredPresets.ts');
 const { githubService } = await server.ssrLoadModule('/src/services/github.ts');
 const { mihoyoService } = await server.ssrLoadModule('/src/services/mihoyo.ts');
-const { GAME_CONFIGS } = await server.ssrLoadModule('/src/utils/parser.ts');
+const { GAME_CONFIGS, LEGACY_GAME_COLORS, resolvePresetColor } = await server.ssrLoadModule('/src/utils/parser.ts');
 
 // Migration-only fixtures use code points: retired catalog strings must not ship.
 const legacyId = String.fromCodePoint(100, 111, 117, 98, 108, 101, 104, 101, 108, 105, 120);
@@ -143,6 +143,19 @@ test('invalid remote payload preserves local data', async () => {
   } finally {
     githubService.getFile = original;
   }
+});
+
+test('preset colors are distinct and legacy defaults migrate without overwriting custom colors', () => {
+  const colors = Object.values(GAME_CONFIGS).map((config) => config.color.toLowerCase());
+  assert.equal(new Set(colors).size, 12);
+
+  for (const [gameId, config] of Object.entries(GAME_CONFIGS)) {
+    assert.equal(resolvePresetColor(gameId, LEGACY_GAME_COLORS[gameId]), config.color);
+    assert.equal(resolvePresetColor(gameId), config.color);
+    assert.equal(resolvePresetColor(gameId, '#123456'), '#123456');
+  }
+  assert.equal(resolvePresetColor('custom', '#123456'), '#123456');
+  assert.equal(resolvePresetColor('custom'), '#6366f1');
 });
 
 test('production catalog has twelve presets and no retired records or resources', async () => {

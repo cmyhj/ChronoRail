@@ -16,21 +16,21 @@ export const GAME_CONFIGS = {
     id: 'genshin',
     name: '原神',
     autoFetch: true,
-    color: '#4a90d9',
+    color: '#82b8e8',
     icon: 'genshin',
   },
   starrail: {
     id: 'starrail',
     name: '崩坏：星穹铁道',
     autoFetch: true,
-    color: '#e6a23c',
+    color: '#c77d9a',
     icon: 'starrail',
   },
   zzz: {
     id: 'zzz',
     name: '绝区零',
     autoFetch: true,
-    color: '#67c23a',
+    color: '#f59e0b',
     icon: 'zzz',
   },
   // 库洛游戏
@@ -38,7 +38,7 @@ export const GAME_CONFIGS = {
     id: 'wutheringwaves',
     name: '鸣潮',
     autoFetch: true,
-    color: '#00b4d8',
+    color: '#c9b36a',
     icon: 'wutheringwaves',
     hidden: true,
     maintained: false,
@@ -48,7 +48,7 @@ export const GAME_CONFIGS = {
     id: 'arknights',
     name: '明日方舟',
     autoFetch: true,
-    color: '#f4845f',
+    color: '#06b6d4',
     icon: 'arknights',
   },
   // 深蓝互动
@@ -56,7 +56,7 @@ export const GAME_CONFIGS = {
     id: 'reverse1999',
     name: '重返未来:1999',
     autoFetch: true,
-    color: '#7c3aed',
+    color: '#d97745',
     icon: 'reverse1999',
   },
   // 鹰角网络 - 终末地
@@ -64,7 +64,7 @@ export const GAME_CONFIGS = {
     id: 'arknights_endfield',
     name: '明日方舟:终末地',
     autoFetch: true,
-    color: '#f97316',
+    color: '#eab308',
     icon: 'arknights_endfield',
   },
   // 异环
@@ -72,7 +72,7 @@ export const GAME_CONFIGS = {
     id: 'yihuan',
     name: '异环',
     autoFetch: true,
-    color: '#14b8a6',
+    color: '#2dd4bf',
     icon: 'yihuan',
   },
   // 乐元素 - 白银之城
@@ -80,7 +80,7 @@ export const GAME_CONFIGS = {
     id: 'silverpalace',
     name: '白银之城',
     autoFetch: true,
-    color: '#b0c4d8',
+    color: '#f07167',
     icon: 'silverpalace',
   },
   // 蛮啾网络 - 蓝色星原：旅谣
@@ -88,7 +88,7 @@ export const GAME_CONFIGS = {
     id: 'azurpromilia',
     name: '蓝色星原：旅谣',
     autoFetch: true,
-    color: '#8796e8',
+    color: '#4f6fc4',
     icon: 'azurpromilia',
   },
   // 网易 - 无限大
@@ -96,7 +96,7 @@ export const GAME_CONFIGS = {
     id: 'ananta',
     name: '无限大',
     autoFetch: true,
-    color: '#c8455e',
+    color: '#e13c4a',
     icon: 'ananta',
   },
   // 米哈游 - 星布谷地
@@ -104,13 +104,40 @@ export const GAME_CONFIGS = {
     id: 'petitplanet',
     name: '星布谷地',
     autoFetch: true,
-    color: '#e4b85f',
+    color: '#4da3b8',
     icon: 'petitplanet',
   },
 } satisfies Record<string, GameConfig>;
 
 // 所有游戏ID类型
 export type GameId = keyof typeof GAME_CONFIGS;
+
+// 旧版默认色，用于迁移已有 localStorage，同时保留用户手动设置的颜色。
+export const LEGACY_GAME_COLORS: Record<string, string> = {
+  genshin: '#4a90d9',
+  starrail: '#e6a23c',
+  zzz: '#67c23a',
+  wutheringwaves: '#00b4d8',
+  arknights: '#f4845f',
+  reverse1999: '#7c3aed',
+  arknights_endfield: '#f97316',
+  yihuan: '#14b8a6',
+  silverpalace: '#b0c4d8',
+  azurpromilia: '#8796e8',
+  ananta: '#c8455e',
+  petitplanet: '#e4b85f',
+};
+
+export function resolvePresetColor(gameId: string, currentColor?: string): string {
+  const config = GAME_CONFIGS[gameId as GameId];
+  if (!config) return currentColor || '#6366f1';
+
+  const legacyColor = LEGACY_GAME_COLORS[gameId];
+  if (!currentColor || (legacyColor && currentColor.toLowerCase() === legacyColor)) {
+    return config.color;
+  }
+  return currentColor;
+}
 
 /**
  * 获取所有预置游戏列表
