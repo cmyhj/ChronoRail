@@ -26,14 +26,13 @@ export const GameList: React.FC<GameListProps> = ({
     <div className="h-full flex flex-col overflow-auto">
       <div className="p-4 md:p-6 max-w-[1200px] mx-auto w-full">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 mb-7">
+        <div className="flex items-center justify-between mb-5">
           <div>
-            <p className="text-[10px] font-semibold tracking-[0.18em] text-accent uppercase mb-1.5">Library</p>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-fg">
-              <TextGenerateEffect words="游戏管理" duration={0.6} className="text-xl sm:text-2xl" />
-            </h1>
-            <p className="text-[12px] text-fg-3 mt-1">
-              管理你的游戏库，自定义时间轴中显示的内容
+            <h2 className="text-base font-semibold text-fg">
+              <TextGenerateEffect words="游戏管理" duration={0.6} className="text-base" />
+            </h2>
+            <p className="text-[12px] text-fg-3 mt-0.5">
+              共 {games.length} 个游戏
             </p>
           </div>
 
@@ -48,7 +47,7 @@ export const GameList: React.FC<GameListProps> = ({
 
         {/* Game grid */}
         {games.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {games.map((game, index) => (
               <GameCard
                 key={game.id}

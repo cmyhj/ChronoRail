@@ -92,7 +92,7 @@ export function LivestreamPreview({ games, versions, scope = 'homepage' }: {
   }
 
   return (
-    <section aria-label="版本前瞻直播" className="bg-panel/80 backdrop-blur-xl rounded-xl border border-line p-4 sm:p-5 mb-6">
+    <section aria-label="版本前瞻直播" className="bg-panel/50 backdrop-blur-xl rounded-xl border border-line p-4 mb-5">
       <h2 className="flex items-center gap-2 text-xs font-semibold text-fg-2 mb-3">
         <Radio size={14} aria-hidden="true" />版本前瞻直播
       </h2>

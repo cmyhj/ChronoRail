@@ -119,7 +119,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(({
   }, [totalDays]);
 
   return (
-    <div className="flex border-b border-line/50 hover:bg-surface-soft transition-colors duration-150 group">
+    <div className="flex border-b border-line/50 hover:bg-white/[0.015] transition-colors duration-150 group">
       {/* Game name column */}
       <div
         className={`shrink-0 border-r border-line/50 flex items-center gap-2 transition-colors ${
@@ -242,8 +242,8 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(({
                                 style={{
                                   left: `${nameLeftPercent}%`,
                                   transform: 'translateX(-50%)',
-                                  color: 'var(--color-version-ink)',
-                                  textShadow: '0 1px 2px rgba(0,0,0,0.12)',
+                                  color: 'white',
+                                  textShadow: '0 1px 2px rgba(0,0,0,0.7)',
                                   letterSpacing: '0.3px',
                                 }}
                               >

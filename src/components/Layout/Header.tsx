@@ -3,16 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 import { useResponsive } from '../../hooks/useResponsive';
 import { NAV_ITEMS } from '../../constants/navigation';
-import type { Theme } from '../../hooks/useTheme';
-import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface HeaderProps {
   onMenuToggle?: () => void;
-  theme: Theme;
-  onThemeChange: (theme: Theme) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onMenuToggle, theme, onThemeChange }) => {
+export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   const { isMobile } = useResponsive();
   const location = useLocation();
 
@@ -20,11 +16,11 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, theme, onThemeChan
 
   return (
     <header className="glass-header sticky top-0 z-40 border-b border-line">
-      <div className="flex items-center h-14 px-3 sm:px-5 gap-2">
+      <div className="flex items-center h-12 px-4">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 shrink-0 mr-6 group">
-          <div className="w-8 h-8 bg-accent text-on-accent rounded-[10px] flex items-center justify-center shadow-sm shadow-accent/25 transition-transform duration-200 group-hover:scale-105">
-            <span className="font-bold text-[10px] tracking-tight">CR</span>
+          <div className="w-7 h-7 bg-accent rounded-lg flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <span className="text-white font-bold text-[10px] tracking-tight">CR</span>
           </div>
           <span className="text-sm font-bold text-fg hidden sm:block tracking-tight">
             ChronoRail
@@ -44,8 +40,8 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, theme, onThemeChan
                   className={`
                     flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-all duration-150
                     ${active
-                      ? 'bg-surface-active text-fg'
-                      : 'text-fg-3 hover:text-fg-2 hover:bg-surface-soft'
+                      ? 'bg-white/[0.07] text-fg'
+                      : 'text-fg-3 hover:text-fg-2 hover:bg-white/[0.03]'
                     }
                   `}
                 >
@@ -59,14 +55,12 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, theme, onThemeChan
 
         <div className="flex-1" />
 
-        <ThemeSwitcher theme={theme} onChange={onThemeChange} />
-
         {/* GitHub link */}
         <a
           href="https://github.com/cmyhj/ChronoRail"
           target="_blank"
           rel="noopener noreferrer"
-          className="p-1.5 text-fg-3 hover:text-fg-2 hover:bg-surface-hover rounded-lg transition-colors duration-150"
+          className="p-1.5 text-fg-3 hover:text-fg-2 hover:bg-white/[0.04] rounded-lg transition-colors duration-150"
           title="GitHub"
           aria-label="GitHub"
         >
@@ -79,7 +73,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle, theme, onThemeChan
         {isMobile && (
           <button
             onClick={onMenuToggle}
-            className="ml-2 p-1.5 text-fg-2 hover:text-fg hover:bg-surface-hover rounded-lg transition-colors duration-150"
+            className="ml-2 p-1.5 text-fg-2 hover:text-fg hover:bg-white/[0.05] rounded-lg transition-colors duration-150"
             aria-label="打开菜单"
           >
             <Menu size={18} />

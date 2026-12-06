@@ -13,13 +13,11 @@ import { ShaderBackground } from './components/Common/HeroShader';
 import { useGames } from './hooks/useGames';
 import { useVersions } from './hooks/useVersions';
 import { useResponsive } from './hooks/useResponsive';
-import { useTheme } from './hooks/useTheme';
 import type { Game, Version, GameFormData, VersionFormData } from './types';
 import type { GameId } from './utils/parser';
 
 const App: React.FC = () => {
   const { isMobile } = useResponsive();
-  const { theme, setTheme } = useTheme();
   const {
     games,
     visibleGames,
@@ -137,11 +135,9 @@ const App: React.FC = () => {
   return (
     <Router basename="/ChronoRail">
       <div className="h-screen flex flex-col bg-ink relative">
-        <ShaderBackground theme={theme} />
+        <ShaderBackground />
         <Header
           onMenuToggle={() => setDrawerOpen(true)}
-          theme={theme}
-          onThemeChange={setTheme}
         />
 
         <main className="flex-1 overflow-hidden relative z-10">

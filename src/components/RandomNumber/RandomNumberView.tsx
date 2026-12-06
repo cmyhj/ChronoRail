@@ -51,13 +51,10 @@ export const RandomNumberView: React.FC = () => {
     <div className="h-full flex flex-col overflow-auto">
       <div className="p-4 md:p-6 max-w-[600px] mx-auto w-full">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 mb-7">
-          <div>
-            <p className="text-[10px] font-semibold tracking-[0.18em] text-accent uppercase mb-1.5">Utilities</p>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-fg">
-              <TextGenerateEffect words="随机数生成器" duration={0.6} className="text-xl sm:text-2xl" />
-            </h1>
-          </div>
+        <div className="flex items-center justify-between mb-6">
+          <h1 className="text-base font-semibold text-fg">
+            <TextGenerateEffect words="随机数生成器" duration={0.6} className="text-base" />
+          </h1>
           {result !== null && (
             <Button
               variant="secondary"
@@ -71,8 +68,7 @@ export const RandomNumberView: React.FC = () => {
         </div>
 
         {/* Result */}
-        <div className="relative mb-8 p-10 sm:p-14 bg-panel rounded-2xl border border-line text-center overflow-hidden">
-          <div className="absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
+        <div className="mb-8 p-10 bg-panel rounded-2xl border border-line text-center">
           {result === null ? (
             <div>
               <div className="text-6xl font-bold text-fg-4 mb-3">?</div>
@@ -101,9 +97,14 @@ export const RandomNumberView: React.FC = () => {
             <button
               key={num}
               onClick={() => handleNumberClick(num)}
-              className="rounded-xl aspect-square bg-card border border-line text-xl font-bold text-fg-2 shadow-sm hover:border-accent/40 hover:bg-accent/10 hover:text-accent active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              className="group relative p-px rounded-xl aspect-square cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
             >
-              {num}
+              {/* 渐变发光层（同"添加游戏"按钮） */}
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 opacity-40 group-hover:opacity-100 transition-opacity duration-200" />
+              {/* 内层：hover 时变透明露出渐变 */}
+              <div className="relative h-full w-full rounded-[11px] bg-card flex items-center justify-center text-xl font-bold text-fg-2 group-hover:bg-transparent group-hover:text-black transition-all duration-150 active:scale-95">
+                {num}
+              </div>
             </button>
           ))}
           <input

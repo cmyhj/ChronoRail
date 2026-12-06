@@ -126,19 +126,16 @@ export const UpcomingHero: React.FC<UpcomingHeroProps> = ({
 
   return (
     <div className="mb-6">
-      <div className="flex items-center justify-between gap-3 mb-3 px-0.5">
-        <div className="flex items-center gap-2">
-          <Zap size={14} className="text-accent" />
-          <TextGenerateEffect
-            words="即将到来"
-            className="text-xs font-semibold uppercase tracking-wider"
-            duration={0.6}
-          />
-        </div>
-        <span className="text-[10px] text-fg-4">按距离今天的时间排序</span>
+      <div className="flex items-center gap-2 mb-3 px-1">
+        <Zap size={14} className="text-accent" />
+        <TextGenerateEffect
+          words="即将到来"
+          className="text-xs font-semibold uppercase tracking-wider"
+          duration={0.6}
+        />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
         {upcoming.map((item) => {
           const color = item.game.color;
           const isImminent = item.daysUntil <= 3;
@@ -148,7 +145,7 @@ export const UpcomingHero: React.FC<UpcomingHeroProps> = ({
               key={item.game.id}
               color={color}
               className={`
-                group/spotlight p-4 rounded-xl border transition-all duration-200 cursor-default
+                group/spotlight p-3 rounded-xl border transition-all duration-200 cursor-default
                 flex items-center gap-3
                 bg-card/60 backdrop-blur-xl
                 ${isImminent ? 'border-accent/20' : 'border-line hover:border-line-strong'}
@@ -200,7 +197,7 @@ export const UpcomingHero: React.FC<UpcomingHeroProps> = ({
                       {formatDaysUntil(item.daysUntil)}结束
                     </span>
                   ) : (
-                    <span className="inline-flex px-2 py-0.5 text-[10px] font-medium text-fg-2 bg-surface-hover rounded-full">
+                    <span className="inline-flex px-2 py-0.5 text-[10px] font-medium text-fg-2 bg-white/[0.05] rounded-full">
                       {formatDaysUntil(item.daysUntil)}结束
                     </span>
                   )
@@ -213,7 +210,7 @@ export const UpcomingHero: React.FC<UpcomingHeroProps> = ({
                     {formatDaysUntil(item.daysUntil)}
                   </span>
                 ) : (
-                  <span className="inline-flex px-2 py-0.5 text-[10px] font-medium text-fg-2 bg-surface-hover rounded-full">
+                  <span className="inline-flex px-2 py-0.5 text-[10px] font-medium text-fg-2 bg-white/[0.05] rounded-full">
                     {formatDaysUntil(item.daysUntil)}
                   </span>
                 )}
