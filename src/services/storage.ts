@@ -45,17 +45,19 @@ export const storage = {
    * 保存游戏与版本数据，同时清理已下架预置游戏并刷新更新时间。
    *
    * @param data - 待保存的完整数据快照。
-   * @remarks 写入失败时仅记录错误，不向调用方抛出异常。
+   * @returns 写入成功时返回 `true`，失败时记录错误并返回 `false`。
    */
-  saveData(data: DataStore): void {
+  saveData(data: DataStore): boolean {
     try {
       const updated = {
         ...removeRetiredPresets(data),
         lastUpdated: getCurrentTimestamp(),
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      return true;
     } catch (error) {
       console.error('Failed to save data to storage:', error);
+      return false;
     }
   },
 
@@ -78,8 +80,14 @@ export const storage = {
   /**
    * 从本地存储中清除游戏与版本数据。
    */
-  clearData(): void {
-    localStorage.removeItem(STORAGE_KEY);
+  clearData(): boolean {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      return true;
+    } catch (error) {
+      console.error('Failed to clear data from storage:', error);
+      return false;
+    }
   },
 
   /**
@@ -100,10 +108,16 @@ export const storage = {
    * 将 GitHub 连接配置写入本地存储。
    *
    * @param config - 要保存的 GitHub 配置。
-   * @throws 当浏览器拒绝本地存储写入时抛出异常。
+   * @returns 写入成功时返回 `true`，失败时记录错误并返回 `false`。
    */
-  saveGitHubConfig(config: GitHubConfig): void {
-    localStorage.setItem(GITHUB_CONFIG_KEY, JSON.stringify(config));
+  saveGitHubConfig(config: GitHubConfig): boolean {
+    try {
+      localStorage.setItem(GITHUB_CONFIG_KEY, JSON.stringify(config));
+      return true;
+    } catch (error) {
+      console.error('Failed to save GitHub config to storage:', error);
+      return false;
+    }
   },
 
   /**
@@ -143,7 +157,7 @@ export const gameService = {
    * @param gameData - 游戏基础信息；未提供 ID 时自动生成。
    * @returns 已写入本地存储的游戏记录。
    */
-  add(gameData: { id?: string; name: string; icon?: string; color?: string; autoFetch?: boolean; fetchSource?: 'mihoyo' | 'manual' }): Game {
+  add(gameData: { id?: string; name: string; icon?: string; color?: string; autoFetch?: boolean; fetchSource?: 'mihoyo' | 'manual' }): Game | null {
     const data = storage.getData();
     const newGame: Game = {
       id: gameData.id || generateId(),
@@ -157,8 +171,7 @@ export const gameService = {
     };
     
     data.games.push(newGame);
-    storage.saveData(data);
-    return newGame;
+    return storage.saveData(data) ? newGame : null;
   },
 
   /**
@@ -180,8 +193,7 @@ export const gameService = {
       updatedAt: getCurrentTimestamp(),
     };
     
-    storage.saveData(data);
-    return data.games[index];
+    return storage.saveData(data) ? data.games[index] : null;
   },
 
   /**
@@ -200,8 +212,7 @@ export const gameService = {
     // 同时删除该游戏的所有版本
     data.versions = data.versions.filter(v => v.gameId !== id);
     
-    storage.saveData(data);
-    return true;
+    return storage.saveData(data);
   },
 };
 
@@ -246,7 +257,7 @@ export const versionService = {
    * @param versionData - 不含 ID、创建时间和更新时间的版本信息。
    * @returns 已写入本地存储的版本记录。
    */
-  add(versionData: Omit<Version, 'id' | 'createdAt' | 'updatedAt'>): Version {
+  add(versionData: Omit<Version, 'id' | 'createdAt' | 'updatedAt'>): Version | null {
     const data = storage.getData();
     const newVersion: Version = {
       ...versionData,
@@ -256,8 +267,7 @@ export const versionService = {
     };
     
     data.versions.push(newVersion);
-    storage.saveData(data);
-    return newVersion;
+    return storage.saveData(data) ? newVersion : null;
   },
 
   /**
@@ -279,8 +289,7 @@ export const versionService = {
       updatedAt: getCurrentTimestamp(),
     };
     
-    storage.saveData(data);
-    return data.versions[index];
+    return storage.saveData(data) ? data.versions[index] : null;
   },
 
   /**
@@ -296,8 +305,7 @@ export const versionService = {
     if (index === -1) return false;
     
     data.versions.splice(index, 1);
-    storage.saveData(data);
-    return true;
+    return storage.saveData(data);
   },
 
   /**
@@ -345,8 +353,7 @@ export const dataService = {
         throw new Error('Invalid data format');
       }
       
-      storage.saveData(data);
-      return true;
+      return storage.saveData(data);
     } catch (error) {
       console.error('Failed to import data:', error);
       return false;

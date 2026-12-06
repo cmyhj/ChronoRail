@@ -26,7 +26,7 @@ export function useVersions(gameId?: string) {
   }, [gameId]);
 
   // 添加版本
-  const addVersion = useCallback((formData: VersionFormData, targetGameId: string): Version => {
+  const addVersion = useCallback((formData: VersionFormData, targetGameId: string): Version | null => {
     const newVersion = versionService.add({
       gameId: targetGameId,
       version: formData.version,
@@ -36,6 +36,7 @@ export function useVersions(gameId?: string) {
       description: formData.description,
       isAutoFetched: false,
     });
+    if (!newVersion) return null;
     setVersions(prev => [...prev, newVersion]);
     return newVersion;
   }, []);

@@ -55,7 +55,9 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
         setRemoteVersions(remote);
       }
     };
-    loadData();
+    loadData().catch((error) => {
+      if (!cancelled) console.error('Failed to load timeline data:', error);
+    });
     return () => { cancelled = true; };
   }, [games]);
 

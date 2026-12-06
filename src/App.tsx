@@ -121,8 +121,8 @@ const App: React.FC = () => {
         if (game.autoFetch) {
           try {
             await syncFromMihoyo(game.id);
-          } catch {
-            // silent
+          } catch (error) {
+            console.error(`Failed to auto-sync game ${game.id}:`, error);
           }
         }
       }

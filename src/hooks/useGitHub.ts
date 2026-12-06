@@ -12,10 +12,11 @@ export function useGitHub() {
   const [error, setError] = useState<string | null>(null);
 
   // 保存配置
-  const saveConfig = useCallback((config: GitHubConfig) => {
-    githubService.saveConfig(config);
-    setIsConfigured(true);
-    setError(null);
+  const saveConfig = useCallback((config: GitHubConfig): boolean => {
+    const success = githubService.saveConfig(config);
+    setIsConfigured((configured) => configured || success);
+    if (!success) console.error('Failed to save GitHub config');
+    return success;
   }, []);
 
   // 清除配置

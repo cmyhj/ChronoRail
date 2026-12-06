@@ -133,7 +133,7 @@ export function useGames() {
   }, []);
 
   // 添加游戏
-  const addGame = useCallback((formData: GameFormData): Game => {
+  const addGame = useCallback((formData: GameFormData): Game | null => {
     const newGame = gameService.add({
       name: formData.name,
       icon: formData.icon,
@@ -141,6 +141,7 @@ export function useGames() {
       autoFetch: formData.autoFetch,
       fetchSource: formData.fetchSource,
     });
+    if (!newGame) return null;
     setGames(gameService.getAll());
     return newGame;
   }, []);
@@ -198,6 +199,7 @@ export function useGames() {
       fetchSource: config.autoFetch ? 'mihoyo' : 'manual',
     });
 
+    if (!newGame) return null;
     setGames(gameService.getAll());
     return newGame;
   }, []);

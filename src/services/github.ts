@@ -3,6 +3,12 @@ import { storage } from './storage';
 
 const GITHUB_API_BASE = 'https://api.github.com';
 
+export interface GitHubWriteResult {
+  success: boolean;
+  status?: number;
+  code: 'not_configured' | 'http_error' | 'network_error' | 'success';
+}
+
 /**
  * GitHub API服务
  */
@@ -21,8 +27,8 @@ export const githubService = {
    *
    * @param config - 包含令牌、仓库信息及数据文件路径的配置。
    */
-  saveConfig(config: GitHubConfig): void {
-    storage.saveGitHubConfig(config);
+  saveConfig(config: GitHubConfig): boolean {
+    return storage.saveGitHubConfig(config);
   },
 
   /**
@@ -87,11 +93,11 @@ export const githubService = {
    * @param path - 相对于仓库根目录的文件路径。
    * @param content - 要写入的 UTF-8 文本内容。
    * @param sha - 已有文件的当前 SHA；省略时尝试创建新文件。
-   * @returns GitHub 接受请求时返回 `true`，否则返回 `false`。
+   * @returns 包含成功状态、HTTP 状态与分类错误码的结果。
    */
-  async upsertFile(path: string, content: string, sha?: string): Promise<boolean> {
+  async upsertFile(path: string, content: string, sha?: string): Promise<GitHubWriteResult> {
     const config = this.getConfig();
-    if (!config) return false;
+    if (!config) return { success: false, code: 'not_configured' };
 
     try {
       const body: { message: string; content: string; sha?: string } = {
@@ -116,10 +122,14 @@ export const githubService = {
         }
       );
 
-      return response.ok;
+      if (!response.ok) {
+        console.error(`Failed to upsert file to GitHub: HTTP ${response.status}`);
+        return { success: false, status: response.status, code: 'http_error' };
+      }
+      return { success: true, status: response.status, code: 'success' };
     } catch (error) {
       console.error('Failed to upsert file to GitHub:', error);
-      return false;
+      return { success: false, code: 'network_error' };
     }
   },
 
@@ -162,7 +172,7 @@ export const githubService = {
       const existing = await this.getFile(config.path);
       const sha = existing?.sha;
 
-      return await this.upsertFile(config.path, content, sha);
+      return (await this.upsertFile(config.path, content, sha)).success;
     } catch (error) {
       console.error('Failed to sync to GitHub:', error);
       return false;
