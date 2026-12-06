@@ -27,12 +27,14 @@ ChronoRail 日期一致性审计脚本
   python scripts/audit_dates.py            # 人类可读报告，有硬错误时退出码 1
   python scripts/audit_dates.py --json     # 机器可读
 """
+import argparse
 import json
 import sys
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
-DATA_FILE = r"D:\PersonalProjects\ChronoRail\public\data\game-versions.json"
+DATA_FILE = Path(__file__).resolve().parents[1] / "public" / "data" / "game-versions.json"
 WD = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
 # 活动制游戏：活动间真实存在过渡空档、卡池可跨活动期，豁免衔接与卡池包含检查
@@ -168,8 +170,12 @@ def audit(path=DATA_FILE):
 
 
 if __name__ == "__main__":
-    rep = audit()
-    if "--json" in sys.argv:
+    parser = argparse.ArgumentParser(description="审计版本日期一致性")
+    parser.add_argument("--data", type=Path, default=DATA_FILE, help="版本数据 JSON 路径")
+    parser.add_argument("--json", action="store_true", help="输出机器可读 JSON")
+    args = parser.parse_args()
+    rep = audit(args.data)
+    if args.json:
         print(json.dumps(rep, ensure_ascii=False, indent=2))
     else:
         print("=" * 96)

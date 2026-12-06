@@ -5,17 +5,20 @@ ChronoRail 自动卡池更新检查脚本
 窗口 21 天：官方前瞻通常在版本结束前 1-3 周播出（2026-09-21 崩铁 4.6 前瞻播出时距 4.5 结束仅 16 天，
 14 天窗口曾导致漏检，故放宽到 21 天）。
 """
+import argparse
 import json
 from datetime import datetime, timedelta
+from pathlib import Path
 
-DATA_FILE = r"D:\PersonalProjects\ChronoRail\public\data\game-versions.json"
+DATA_FILE = Path(__file__).resolve().parents[1] / "public" / "data" / "game-versions.json"
+UPDATE_WINDOW_DAYS = 21
 
-def check_games():
-    with open(DATA_FILE, encoding="utf-8") as f:
+def check_games(data_file=DATA_FILE):
+    with open(data_file, encoding="utf-8") as f:
         data = json.load(f)
 
     today = datetime.now().strftime("%Y-%m-%d")
-    soon = (datetime.now() + timedelta(days=14)).strftime("%Y-%m-%d")
+    soon = (datetime.now() + timedelta(days=UPDATE_WINDOW_DAYS)).strftime("%Y-%m-%d")
 
     needs_update = []
 
@@ -68,7 +71,7 @@ def check_games():
         if not current:
             continue
 
-        # 当前版本 endDate 在14天内？
+        # 当前版本 endDate 在 UPDATE_WINDOW_DAYS 天内？
         end_date = current.get("endDate", "")
         if not end_date or end_date >= soon:
             continue
@@ -95,7 +98,11 @@ def check_games():
     return needs_update
 
 if __name__ == "__main__":
-    results = check_games()
+    parser = argparse.ArgumentParser(description="检查临近结束且缺少下一版本卡池的游戏")
+    parser.add_argument("--data", type=Path, default=DATA_FILE, help="版本数据 JSON 路径")
+    args = parser.parse_args()
+    results = check_games(args.data)
+    print(f"行为变更：检查窗口由 14 天统一为 {UPDATE_WINDOW_DAYS} 天，14–21 天区间会多报待更新项。")
     if results:
         print("需要更新的游戏：")
         for r in results:

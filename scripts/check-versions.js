@@ -133,23 +133,47 @@ async function fetchMihoyoGame(game) {
 }
 
 // 读取现有的其他游戏数据（手动维护部分）
-function loadExistingOtherGames() {
+export function loadExistingOtherGames(file = DATA_FILE) {
+  let raw;
   try {
-    const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-    const otherGames = {};
-    
-    // 保留非米哈游游戏的数据
-    const mihoyoIds = MIHOYO_GAMES.map(g => g.id);
-    for (const [id, gameData] of Object.entries(data.games)) {
-      if (!mihoyoIds.includes(id)) {
-        otherGames[id] = gameData;
-      }
+    raw = fs.readFileSync(file, 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') {
+      console.log('数据文件不存在，将创建新文件');
+      return { otherGames: {}, existingGames: {} };
     }
-    
-    return { otherGames, existingGames: data.games };
-  } catch (e) {
-    console.log('数据文件不存在或无法读取，将创建新文件');
-    return { otherGames: {}, existingGames: {} };
+    throw error;
+  }
+
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (error) {
+    throw new Error(`现有数据 JSON 损坏，已中止以避免覆盖手动维护数据：${file}`, { cause: error });
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)
+      || !data.games || typeof data.games !== 'object' || Array.isArray(data.games)) {
+    throw new Error(`现有数据结构无效，已中止以避免覆盖手动维护数据：${file}`);
+  }
+
+  const otherGames = {};
+  const mihoyoIds = MIHOYO_GAMES.map(g => g.id);
+  for (const [id, gameData] of Object.entries(data.games)) {
+    if (!mihoyoIds.includes(id)) {
+      otherGames[id] = gameData;
+    }
+  }
+
+  return { otherGames, existingGames: data.games };
+}
+
+export function writeDataAtomic(file, data) {
+  const temporaryFile = `${file}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(temporaryFile, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+    fs.renameSync(temporaryFile, file);
+  } finally {
+    if (fs.existsSync(temporaryFile)) fs.unlinkSync(temporaryFile);
   }
 }
 
@@ -194,7 +218,7 @@ async function main() {
   }
 
   // 保存数据
-  fs.writeFileSync(DATA_FILE, JSON.stringify(results, null, 2));
+  writeDataAtomic(DATA_FILE, results);
   console.log(`\n数据已保存到 ${DATA_FILE}`);
   console.log(`共 ${Object.keys(results.games).length} 个游戏`);
 }
