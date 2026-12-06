@@ -109,6 +109,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(({
   }, [visibleBanners, dateRange]);
 
   const color = game.color || gameColors[game.id] || '#6366f1';
+  const bannerTooltipId = React.useId();
 
   const gridLines = React.useMemo(() => {
     return Array.from({ length: Math.ceil(totalDays / 7) }, (_, i) => {
@@ -217,6 +218,9 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(({
                   return (
                     <div
                       key={bannerIdx}
+                      role="group"
+                      tabIndex={0}
+                      aria-describedby={`${bannerTooltipId}-${bannerIdx}`}
                       className="absolute top-0 h-full cursor-pointer group/banner"
                       style={style}
                     >
@@ -250,7 +254,7 @@ export const TimelineRow: React.FC<TimelineRowProps> = React.memo(({
                         </CardBody>
                       </CardContainer>
 
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-2 bg-card border border-line rounded-lg shadow-xl opacity-0 group-hover/banner:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-30">
+                      <div id={`${bannerTooltipId}-${bannerIdx}`} className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-2 bg-card border border-line rounded-lg shadow-xl opacity-0 group-hover/banner:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-30">
                         <div className="text-[11px] font-medium text-fg mb-0.5">{banner.name}</div>
                         <div className="text-[10px] text-fg-2 mb-1">{banner.character}</div>
                         <div className="flex items-center gap-1.5 text-[10px] text-fg-3 tabular-nums">

@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { X, Plus } from 'lucide-react';
 import { GameIcon } from '../Common/GameIcon';
 import { NAV_ITEMS } from '../../constants/navigation';
 import type { Game } from '../../types';
+import { useDialogFocus } from '../../hooks/useDialogFocus';
 
 interface MobileDrawerProps {
   isOpen: boolean;
@@ -19,17 +20,18 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
   onAddGame,
 }) => {
   const location = useLocation();
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useDialogFocus(drawerRef, isOpen, onClose);
 
   const isActive = (path: string) => location.pathname === path;
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
@@ -42,9 +44,16 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
         onClick={onClose}
       />
 
-      <div className="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-panel border-l border-line shadow-2xl animate-drawer-in">
+      <div
+        ref={drawerRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-panel border-l border-line shadow-2xl animate-drawer-in"
+      >
         <div className="flex items-center justify-between p-4 border-b border-line">
-          <span className="text-sm font-semibold text-fg">导航</span>
+          <span id={titleId} className="text-sm font-semibold text-fg">导航</span>
           <button
             onClick={onClose}
             className="p-1.5 text-fg-2 hover:text-fg hover:bg-hover rounded-lg transition-colors"
