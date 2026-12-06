@@ -16,7 +16,9 @@ const legacyId = String.fromCodePoint(100, 111, 117, 98, 108, 101, 104, 101, 108
 const legacyName = String.fromCodePoint(20108, 37325, 34746, 26059);
 const legacyEnglish = String.fromCodePoint(68, 117, 101, 116, 32, 78, 105, 103, 104, 116, 32, 65, 98, 121, 115, 115);
 const keep = { id: 'custom', name: '自定义游戏', icon: 'default', autoFetch: true };
-const version = gameId => ({ id: `v-${gameId}`, gameId, version: '1.0' });
+const version = gameId => ({
+  id: `v-${gameId}`, gameId, version: '1.0', name: '测试版本', startDate: '2026-01-01',
+});
 const fixture = () => ({
   games: [keep, { id: legacyId, name: legacyName },
     { id: 'renamed', name: legacyEnglish }, { id: 'by-icon', name: '旧记录', icon: legacyId }],
@@ -101,7 +103,7 @@ test('GitHub pull uses the same sanitization, with no network or remote writes',
 test('stale remote catalogs are filtered before caching or timeline merge', async () => {
   const original = globalThis.fetch;
   try {
-    globalThis.fetch = async () => ({ ok: true, json: async () => ({ games: {
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ fetchedAt: '2026-01-01', games: {
       [legacyId]: { gameId: legacyId, gameName: legacyName, versions: [] },
       alias: { gameId: 'alias', gameName: legacyEnglish, versions: [] },
       custom: { gameId: 'custom', gameName: keep.name, versions: [] },
@@ -111,6 +113,35 @@ test('stale remote catalogs are filtered before caching or timeline merge', asyn
     assert.deepEqual(await mihoyoService.fetchBanners(legacyId), []);
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+test('invalid local and imported data never overwrite the last valid snapshot', () => {
+  const valid = { ...fixture(), games: [keep], versions: [version('custom')] };
+  storage.saveData(valid);
+  const saved = store.get('chronorail_data');
+  store.set('chronorail_data', '{"games":"broken","versions":[]}');
+  assert.deepEqual(storage.getData().games, []);
+  assert.equal(store.get('chronorail_data'), '{"games":"broken","versions":[]}');
+  assert.equal(dataService.importFromJson('{"games":[null],"versions":[]}'), false);
+  assert.equal(store.get('chronorail_data'), '{"games":"broken","versions":[]}');
+  store.set('chronorail_data', saved);
+  assert.equal(dataService.importFromJson('{"games":[],"versions":{}}'), false);
+  assert.equal(store.get('chronorail_data'), saved);
+  store.set('chronorail_github_config', '["not","a","config"]');
+  assert.equal(storage.getGitHubConfig(), null);
+});
+
+test('invalid remote payload preserves local data', async () => {
+  storage.saveData({ ...fixture(), games: [keep], versions: [version('custom')] });
+  const saved = store.get('chronorail_data');
+  const original = githubService.getFile;
+  try {
+    githubService.getFile = async () => ({ content: '{"games":"broken","versions":[]}', sha: 'fixture' });
+    assert.equal(await githubService.syncFromGitHub(), false);
+    assert.equal(store.get('chronorail_data'), saved);
+  } finally {
+    githubService.getFile = original;
   }
 });
 

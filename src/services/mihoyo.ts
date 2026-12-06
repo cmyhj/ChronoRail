@@ -2,6 +2,32 @@ import type { Banner, Livestream } from '../types';
 import dayjs from 'dayjs';
 import { isRetiredIdentity } from '../utils/retiredPresets';
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isGameVersion(value: unknown): value is GameVersion {
+  return isRecord(value)
+    && typeof value.version === 'string'
+    && typeof value.name === 'string'
+    && typeof value.startDate === 'string'
+    && (value.endDate === undefined || typeof value.endDate === 'string')
+    && (value.banners === undefined || (Array.isArray(value.banners)
+      && value.banners.every(banner => isRecord(banner)
+        && ['name', 'character', 'startDate', 'endDate'].every(field => typeof banner[field] === 'string'))))
+    && (value.livestream === undefined || isRecord(value.livestream));
+}
+
+function isGameData(value: unknown): value is GameData {
+  return isRecord(value)
+    && typeof value.fetchedAt === 'string'
+    && isRecord(value.games)
+    && Object.values(value.games).every(game => isRecord(game)
+      && typeof game.gameId === 'string'
+      && typeof game.gameName === 'string'
+      && Array.isArray(game.versions) && game.versions.every(isGameVersion));
+}
+
 // 数据文件路径
 const DATA_URL = '/ChronoRail/data/game-versions.json';
 
@@ -97,7 +123,8 @@ export const mihoyoService = {
     if (cachedData) return cachedData;
     const response = await fetch(`${DATA_URL}?t=${Date.now()}`);
     if (!response.ok) throw new Error('Failed to fetch data');
-    const data = await response.json() as GameData;
+    const data: unknown = await response.json();
+    if (!isGameData(data)) throw new Error('Invalid game data format');
     data.games = Object.fromEntries(Object.entries(data.games).filter(([id, game]) =>
       ![id, game.gameId, game.gameName].some(isRetiredIdentity)
     ));

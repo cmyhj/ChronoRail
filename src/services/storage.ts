@@ -1,6 +1,7 @@
 import type { DataStore, Game, Version, GitHubConfig } from '../types';
 import { generateId, getCurrentTimestamp } from '../utils/date';
 import { removeRetiredPresets } from '../utils/retiredPresets';
+import { isDataStore, isGitHubConfig, isPartialDataStore } from './validation';
 
 const STORAGE_KEY = 'chronorail_data';
 const GITHUB_CONFIG_KEY = 'chronorail_github_config';
@@ -28,8 +29,10 @@ export const storage = {
       const data = localStorage.getItem(STORAGE_KEY);
       if (!data) return { ...defaultData };
       
-      const parsed = JSON.parse(data) as DataStore;
+      const parsed: unknown = JSON.parse(data);
+      if (!isPartialDataStore(parsed)) throw new Error('Invalid stored data format');
       const migrated = parsed.version !== DATA_VERSION ? this.migrateData(parsed) : parsed;
+      if (!isDataStore(migrated)) throw new Error('Invalid migrated data format');
       const cleaned = removeRetiredPresets(migrated);
       if (cleaned !== parsed) {
         this.saveData(cleaned);
@@ -49,6 +52,7 @@ export const storage = {
    */
   saveData(data: DataStore): boolean {
     try {
+      if (!isDataStore(data)) throw new Error('Invalid data format');
       const updated = {
         ...removeRetiredPresets(data),
         lastUpdated: getCurrentTimestamp(),
@@ -68,6 +72,7 @@ export const storage = {
    * @returns 已补齐当前格式字段并清理已下架预置游戏的数据。
    */
   migrateData(oldData: Partial<DataStore>): DataStore {
+    if (!isPartialDataStore(oldData)) throw new Error('Invalid legacy data format');
     // 这里可以添加数据迁移逻辑
     return removeRetiredPresets({
       games: oldData.games || [],
@@ -98,7 +103,9 @@ export const storage = {
   getGitHubConfig(): GitHubConfig | null {
     try {
       const config = localStorage.getItem(GITHUB_CONFIG_KEY);
-      return config ? JSON.parse(config) : null;
+      if (!config) return null;
+      const parsed: unknown = JSON.parse(config);
+      return isGitHubConfig(parsed) ? parsed : null;
     } catch {
       return null;
     }
@@ -346,10 +353,8 @@ export const dataService = {
    */
   importFromJson(json: string): boolean {
     try {
-      const data = JSON.parse(json) as DataStore;
-      
-      // 基本验证
-      if (!data.games || !data.versions) {
+      const data: unknown = JSON.parse(json);
+      if (!isDataStore(data)) {
         throw new Error('Invalid data format');
       }
       

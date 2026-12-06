@@ -1,5 +1,6 @@
-import type { DataStore, GitHubConfig } from '../types';
+import type { GitHubConfig } from '../types';
 import { storage } from './storage';
+import { isDataStore } from './validation';
 
 const GITHUB_API_BASE = 'https://api.github.com';
 
@@ -146,9 +147,9 @@ export const githubService = {
       const result = await this.getFile(config.path);
       if (!result) return false;
 
-      const data = JSON.parse(result.content) as DataStore;
-      storage.saveData(data);
-      return true;
+      const data: unknown = JSON.parse(result.content);
+      if (!isDataStore(data)) throw new Error('Invalid remote data format');
+      return storage.saveData(data);
     } catch (error) {
       console.error('Failed to sync from GitHub:', error);
       return false;

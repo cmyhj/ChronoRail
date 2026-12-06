@@ -279,8 +279,8 @@ test('data service carries optional metadata through history fetch (fixture only
   const { mihoyoService } = await server.ssrLoadModule('/src/services/mihoyo.ts');
   const originalFetch = globalThis.fetch;
   try {
-    globalThis.fetch = async () => ({ ok: true, json: async () => ({ games: {
-      fixture: { versions: [fixture, { ...fixture, version: '9.8', livestream: undefined }] },
+    globalThis.fetch = async () => ({ ok: true, json: async () => ({ fetchedAt: '2026-01-01', games: {
+      fixture: { gameId: 'fixture', gameName: '测试游戏', versions: [fixture, { ...fixture, version: '9.8', livestream: undefined }] },
     } }) });
     const history = await mihoyoService.fetchVersionHistory('fixture');
     assert.deepEqual(history[0].livestream, fixture.livestream);
