@@ -61,7 +61,7 @@ export const VersionBlock: React.FC<VersionBlockProps> = ({
         >
           <div
             className={`font-bold truncate text-center leading-tight ${isMobile ? 'text-[9px]' : 'text-[11px]'}`}
-            style={{ color: '#ffffff', textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}
+            style={{ color: 'var(--color-version-ink)', textShadow: '0 1px 2px rgba(0,0,0,0.12)' }}
           >
             v{version.version}
           </div>
@@ -95,7 +95,7 @@ export const VersionBlock: React.FC<VersionBlockProps> = ({
             </span>
           )}
           {isPast && (
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/5 text-fg-3">
+            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-surface-hover text-fg-3">
               已结束
             </span>
           )}

@@ -29,10 +29,10 @@ export const GameCard: React.FC<GameCardProps> = ({
   return (
     <CardSpotlight
       color={color}
-      className={`group/spotlight relative bg-card/60 backdrop-blur-xl rounded-xl border border-line overflow-hidden hover:border-line-strong transition-all duration-200 ${className}`}
+      className={`group/spotlight relative bg-card/90 backdrop-blur-xl rounded-xl border border-line overflow-hidden hover:border-line-strong hover:-translate-y-0.5 transition-all duration-200 ${className}`}
       style={style}
     >
-      <div className="p-4 relative z-10">
+      <div className="p-5 relative z-10">
         <div className="flex items-start gap-3 mb-3">
           <div className="relative shrink-0">
             <div
@@ -61,7 +61,7 @@ export const GameCard: React.FC<GameCardProps> = ({
               {game.autoFetch ? '自动同步' : '手动管理'}
             </span>
             {isHidden && (
-              <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-white/[0.06] text-fg-3">
+              <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full font-medium bg-surface-hover text-fg-3">
                 已隐藏
               </span>
             )}
@@ -73,11 +73,11 @@ export const GameCard: React.FC<GameCardProps> = ({
         </p>
       </div>
 
-      <div className="px-3 py-2 bg-elevated/50 border-t border-line flex items-center gap-0.5 opacity-0 group-hover/spotlight:opacity-100 transition-opacity duration-150 relative z-10">
+      <div className="px-3 py-2 bg-elevated/50 border-t border-line flex items-center gap-0.5 opacity-70 sm:opacity-0 group-hover/spotlight:opacity-100 focus-within:opacity-100 transition-opacity duration-150 relative z-10">
         {onToggleHidden && (
           <button
             onClick={onToggleHidden}
-            className={`p-1.5 rounded-md transition-colors duration-150 hover:bg-white/[0.04] ${
+            className={`p-1.5 rounded-md transition-colors duration-150 hover:bg-surface-hover ${
               isHidden ? 'text-accent hover:text-accent' : 'text-fg-3 hover:text-fg'
             }`}
             title={isHidden ? '在时间轴中显示' : '隐藏（不在时间轴显示）'}
@@ -90,7 +90,7 @@ export const GameCard: React.FC<GameCardProps> = ({
 
         <button
           onClick={onEdit}
-          className="p-1.5 text-fg-3 hover:text-info hover:bg-white/[0.04] rounded-md transition-colors duration-150"
+          className="p-1.5 text-fg-3 hover:text-info hover:bg-surface-hover rounded-md transition-colors duration-150"
           title="编辑"
           aria-label="编辑游戏"
         >
@@ -99,7 +99,7 @@ export const GameCard: React.FC<GameCardProps> = ({
 
         <button
           onClick={onDelete}
-          className="p-1.5 text-fg-3 hover:text-danger hover:bg-white/[0.04] rounded-md transition-colors duration-150"
+          className="p-1.5 text-fg-3 hover:text-danger hover:bg-surface-hover rounded-md transition-colors duration-150"
           title="删除"
           aria-label="删除游戏"
         >

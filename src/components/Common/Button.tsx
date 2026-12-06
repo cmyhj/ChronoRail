@@ -27,47 +27,36 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const disabledState = disabled || loading;
 
-  // primary: Aceternity 风格渐变发光边框（Lit up borders）
   if (variant === 'primary') {
     return (
       <button
         className={`
-          relative p-px rounded-lg font-medium group
+          inline-flex items-center justify-center gap-1.5 rounded-lg font-medium
+          bg-accent text-on-accent shadow-sm shadow-accent/20
+          hover:bg-accent-hover hover:shadow-md hover:shadow-accent/25
+          active:translate-y-px transition-all duration-150
           ${sizeClasses[size]}
           ${disabledState ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-1 focus-visible:ring-offset-ink
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink
           ${className}
         `}
         disabled={disabledState}
         {...props}
       >
-        {/* 渐变发光层：始终可见的 1px 渐变边 */}
-        <div
-          className="absolute inset-0 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500"
-        />
-        {/* 内层：hover 时变透明露出渐变 */}
-        <div
-          className={`
-            relative bg-ink rounded-[7px] transition-all duration-200 text-white
-            flex items-center justify-center gap-1.5 h-full
-            ${disabledState ? '' : 'group-hover:bg-transparent group-hover:text-black'}
-          `}
-        >
-          {loading ? (
-            <Loader2 className="animate-spin" size={size === 'sm' ? 13 : size === 'lg' ? 16 : 14} />
-          ) : icon ? (
-            icon
-          ) : null}
-          {children}
-        </div>
+        {loading ? (
+          <Loader2 className="animate-spin" size={size === 'sm' ? 13 : size === 'lg' ? 16 : 14} />
+        ) : icon ? (
+          icon
+        ) : null}
+        {children}
       </button>
     );
   }
 
   const variantClasses = {
     secondary:
-      'bg-transparent border border-line text-fg-2 hover:border-line-strong hover:bg-white/[0.03] hover:text-fg',
-    ghost: 'bg-transparent text-fg-2 hover:bg-white/[0.04] hover:text-fg',
+      'bg-transparent border border-line text-fg-2 hover:border-line-strong hover:bg-surface-soft hover:text-fg',
+    ghost: 'bg-transparent text-fg-2 hover:bg-surface-hover hover:text-fg',
     danger:
       'bg-danger/10 border border-danger/20 text-danger hover:bg-danger/15 hover:border-danger/30',
   };

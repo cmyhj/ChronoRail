@@ -196,7 +196,18 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
 
   return (
     <div className="h-full flex flex-col overflow-auto">
-      <div className="p-4 md:p-6 max-w-[1600px] mx-auto w-full">
+      <div className="p-4 sm:p-6 lg:px-8 max-w-[1600px] mx-auto w-full">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-6 px-0.5">
+          <div>
+            <p className="text-[10px] font-semibold tracking-[0.18em] text-accent uppercase mb-1.5">Overview</p>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-fg">版本时间轴</h1>
+            <p className="text-[12px] text-fg-3 mt-1">追踪版本、卡池与前瞻直播，不错过每个重要节点</p>
+          </div>
+          <div className="text-[11px] text-fg-3 bg-surface-soft border border-line rounded-lg px-3 py-1.5 tabular-nums">
+            {currentDate.format('YYYY年MM月DD日')}
+          </div>
+        </div>
+
         {/* Upcoming Hero */}
         <UpcomingHero
           games={games}
@@ -208,7 +219,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
         <LivestreamPreview games={games} versions={mergedVersions} />
         <div>
           {/* Timeline header */}
-          <div className="flex items-center justify-between mb-3 px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-0.5">
             <div className="flex items-center gap-2">
               <CalendarDays size={14} className="text-fg-3" />
               <TextGenerateEffect
@@ -221,7 +232,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
             <div className="flex items-center gap-1">
               <button
                 onClick={() => navigate('prev')}
-                className="flex items-center justify-center w-7 h-7 text-fg-3 hover:text-fg hover:bg-white/[0.05] rounded-md transition-colors duration-150"
+                className="flex items-center justify-center w-7 h-7 text-fg-3 hover:text-fg hover:bg-surface-hover rounded-md transition-colors duration-150"
               >
                 <ChevronLeft size={16} />
               </button>
@@ -232,7 +243,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
 
               <button
                 onClick={() => navigate('next')}
-                className="flex items-center justify-center w-7 h-7 text-fg-3 hover:text-fg hover:bg-white/[0.05] rounded-md transition-colors duration-150"
+                className="flex items-center justify-center w-7 h-7 text-fg-3 hover:text-fg hover:bg-surface-hover rounded-md transition-colors duration-150"
               >
                 <ChevronRight size={16} />
               </button>
@@ -247,7 +258,7 @@ export const TimelineView: React.FC<TimelineViewProps> = ({
           </div>
 
           {/* Timeline gantt */}
-          <div className="bg-panel/50 backdrop-blur-xl rounded-xl border border-line overflow-x-auto lg:overflow-x-visible">
+          <div className="bg-panel/80 backdrop-blur-xl rounded-xl border border-line overflow-x-auto lg:overflow-x-visible">
             <div className="min-w-[600px] md:min-w-[800px]">
               {/* Time scale header */}
               <div className="flex border-b border-line bg-elevated/40 backdrop-blur-xl sticky top-0 z-10">

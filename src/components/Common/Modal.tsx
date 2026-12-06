@@ -56,7 +56,7 @@ export const Modal: React.FC<ModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-black/70 backdrop-blur-sm animate-overlay-in">
+    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center bg-[var(--color-overlay)] backdrop-blur-sm animate-overlay-in">
       <div
         ref={modalRef}
         role="dialog"
@@ -70,7 +70,7 @@ export const Modal: React.FC<ModalProps> = ({
           {showCloseButton && (
             <button
               onClick={onClose}
-              className="p-1 text-fg-3 hover:text-fg hover:bg-white/[0.05] rounded-md transition-colors"
+              className="p-1 text-fg-3 hover:text-fg hover:bg-surface-hover rounded-md transition-colors"
               aria-label="关闭"
             >
               <X size={18} />

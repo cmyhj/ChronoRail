@@ -86,7 +86,7 @@ export const GameForm: React.FC<GameFormProps> = ({
             onClick={() => setActiveTab('preset')}
             className={`flex-1 py-1.5 px-3 rounded-md text-[13px] font-medium transition-colors duration-150 ${
               activeTab === 'preset'
-                ? 'bg-accent text-white'
+                ? 'bg-accent text-on-accent'
                 : 'text-fg-3 hover:text-fg-2'
             }`}
           >
@@ -96,7 +96,7 @@ export const GameForm: React.FC<GameFormProps> = ({
             onClick={() => setActiveTab('custom')}
             className={`flex-1 py-1.5 px-3 rounded-md text-[13px] font-medium transition-colors duration-150 ${
               activeTab === 'custom'
-                ? 'bg-accent text-white'
+                ? 'bg-accent text-on-accent'
                 : 'text-fg-3 hover:text-fg-2'
             }`}
           >
