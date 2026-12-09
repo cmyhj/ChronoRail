@@ -1358,6 +1358,38 @@
       "gameName": "异环",
       "versions": [
         {
+          "version": "1.6",
+          "name": "绯愿的终幕曲",
+          "startDate": "2026-12-17",
+          "endDate": "2027-01-28",
+          "banners": [
+            {
+              "name": "上半卡池",
+              "character": "妮夏(新)",
+              "startDate": "2026-12-17",
+              "endDate": "2027-01-07"
+            },
+            {
+              "name": "复刻·伊洛伊",
+              "character": "伊洛伊",
+              "startDate": "2026-12-17",
+              "endDate": "2027-01-07"
+            },
+            {
+              "name": "下半卡池",
+              "character": "绘莉(新)",
+              "startDate": "2027-01-07",
+              "endDate": "2027-01-28"
+            },
+            {
+              "name": "复刻·残虹",
+              "character": "残虹",
+              "startDate": "2027-01-07",
+              "endDate": "2027-01-28"
+            }
+          ]
+        },
+        {
           "version": "1.5",
           "name": "致电，空想迷数",
           "startDate": "2026-11-05",
