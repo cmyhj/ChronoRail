@@ -1540,6 +1540,11 @@
       "gameName": "星布谷地",
       "versions": [
         {
+          "version": "沐雪季",
+          "name": "冬日得闲时",
+          "startDate": "2026-12-11"
+        },
+        {
           "version": "公测",
           "name": "公测开启",
           "startDate": "2026-12-04",
@@ -1548,7 +1553,8 @@
             "name": "公测前瞻特别节目",
             "startAt": "2026-11-01T19:00:00+08:00",
             "officialUrl": "https://live.bilibili.com/1975601649"
-          }
+          },
+          "endDate": "2026-12-11"
         }
       ]
     },
