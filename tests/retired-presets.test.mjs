@@ -163,10 +163,15 @@ test('production catalog has twelve presets and no retired records or resources'
   assert.equal(Object.keys(GAME_CONFIGS).length, 12);
   assert.equal(GAME_CONFIGS.petitplanet.name, '星布谷地');
   const petitVersions = catalog.games.petitplanet.versions;
-  assert.equal(petitVersions.length, 1);
-  assert.equal(petitVersions[0].version, '公测');
-  assert.equal(petitVersions[0].name, '公测开启');
-  assert.equal(petitVersions[0].startDate, '2026-12-04');
+  // 该游戏按季更新，不锁定具体条目数：只要求保留「公测」起步记录且日期降序
+  const petitLaunch = petitVersions.find((v) => v.version === '公测');
+  assert.ok(petitLaunch, 'petitplanet 缺少公测记录');
+  assert.equal(petitLaunch.name, '公测开启');
+  assert.equal(petitLaunch.startDate, '2026-12-04');
+  assert.deepEqual(
+    petitVersions.map((v) => v.startDate),
+    [...petitVersions.map((v) => v.startDate)].sort().reverse(),
+  );
   assert.deepEqual(Object.keys(catalog.games).sort(), Object.keys(GAME_CONFIGS).sort());
   for (const file of ['public/data/game-versions.json', 'public/data/chronorail.json',
     'src/components/Common/gameData.tsx', 'docs/livestream-sources.md']) {
