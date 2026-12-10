@@ -40,7 +40,7 @@
               "https://www.bilibili.com/video/BV1X4kpz3EHV"
             ],
             "estimatedAt": "2026-12-05",
-            "lastCheckedAt": "2026-12-05"
+            "lastCheckedAt": "2026-12-11"
           }
         },
         {
@@ -998,7 +998,7 @@
               "https://re.bluepoch.com/home/"
             ],
             "estimatedAt": "2026-12-04",
-            "lastCheckedAt": "2026-12-04"
+            "lastCheckedAt": "2026-12-11"
           }
         },
         {
@@ -1209,7 +1209,7 @@
               "https://endfield.hypergryph.com/news/5979"
             ],
             "estimatedAt": "2026-11-22",
-            "lastCheckedAt": "2026-12-02"
+            "lastCheckedAt": "2026-12-11"
           }
         },
         {
@@ -1387,7 +1387,15 @@
               "startDate": "2027-01-07",
               "endDate": "2027-01-28"
             }
-          ]
+          ],
+          "dateEstimation": {
+            "pending": true,
+            "fields": ["endDate", "banners.0.endDate", "banners.1.endDate", "banners.2.startDate", "banners.3.startDate"],
+            "basis": "版本名与上线日 2026-12-17 为官方明示：官网《1.6版本前瞻特别节目 | 情报回顾》（2026-12-09）正文写「《异环》1.6版本「绯愿的终幕曲」将于12月17日版本更新后开启」，妮夏、绘莉两名新角色出自同篇官方前瞻；官方B站前瞻回顾长图未标注卡池起止时间，官网公告栏亦无1.6版本更新公告，故版本结束日与上半分界均无官方日期。Python 统计该游戏最近可比完整版本 1.2=42、1.3=42、1.4=42、1.5=42 天（公测初期 1.0/1.1 为 35 天短周期已排除），众数 42 天：12-17+42=2027-01-28（周四，与本游戏更新日一致）；上半分界沿用该游戏 42 天版本固定 21 天半程，12-17+21=2027-01-07（周四）。",
+            "sources": ["https://yh.wanmei.com/news/gamebroad/20261209/265463.html", "https://space.bilibili.com/3546636978489848/dynamic"],
+            "estimatedAt": "2026-12-10",
+            "lastCheckedAt": "2026-12-11"
+          }
         },
         {
           "version": "1.5",
