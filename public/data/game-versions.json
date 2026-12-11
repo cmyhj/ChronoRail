@@ -40,7 +40,7 @@
               "https://www.bilibili.com/video/BV1X4kpz3EHV"
             ],
             "estimatedAt": "2026-12-05",
-            "lastCheckedAt": "2026-12-11"
+            "lastCheckedAt": "2026-12-12"
           }
         },
         {
@@ -195,6 +195,55 @@
       "gameId": "starrail",
       "gameName": "崩坏：星穹铁道",
       "versions": [
+        {
+          "version": "4.8",
+          "name": "来自胶卷的旅客",
+          "startDate": "2026-12-23",
+          "endDate": "2027-02-03",
+          "banners": [
+            {
+              "name": "全版本UP「深海勿扰」",
+              "character": "艾莲（毁灭·冰）",
+              "startDate": "2026-12-23",
+              "endDate": "2027-02-03"
+            },
+            {
+              "name": "全版本UP「芳华绝耀」",
+              "character": "耀嘉音（同谐·量子）",
+              "startDate": "2026-12-23",
+              "endDate": "2027-02-03"
+            },
+            {
+              "name": "第一期 复刻",
+              "character": "知更鸟·晴歌",
+              "startDate": "2026-12-23",
+              "endDate": "2027-01-13"
+            },
+            {
+              "name": "第二期 复刻",
+              "character": "砂金·戏浪",
+              "startDate": "2027-01-13",
+              "endDate": "2027-02-03"
+            }
+          ],
+          "dateEstimation": {
+            "pending": true,
+            "fields": [
+              "endDate",
+              "banners.2.endDate",
+              "banners.3.startDate"
+            ],
+            "basis": "版本号/版本名/上线日 2026-12-23 及艾莲（毁灭·冰）、耀嘉音（同谐·量子）两名联动角色、「深海勿扰」「芳华绝耀」双全版本跃迁与第一期/第二期复刻（知更鸟·晴歌、砂金·戏浪）均为官方明示：米游社官方《4.8版本「来自胶卷的旅客」前瞻特别节目回顾长图》（2026-12-11）与官方《4.8版本前瞻节目速览》（正文写「将于2026年12月23日正式上线」），角色属性命途另由官方《【前瞻更新】艾莲、耀嘉音养成前瞻更新》交叉确认；官方商店上新公告亦写「Following the Version 4.8 update on 2026/12/23」。官方长图只写两款联动跃迁「持续整个4.8版本」、复刻仅标第一期/第二期，未给出版本结束日与两期分界日。Python 统计星铁最近可比版本总时长：4.7=42、4.6=44、4.5=33（已知特殊短版，排除）、4.4=42、4.3=44、4.2=40，众数 42 与 44 平票，按规则取最近可比样本 4.7 的 42 天：12-23+42=2027-02-03（周三，与该游戏周三更新一致）；42 天版本固定 21+21 分期（4.7 为 11-11→12-02、4.4 为 07-15→08-05 两例），故第一期结束=12-23+21=2027-01-13（周三）。",
+            "sources": [
+              "https://www.miyoushe.com/sr/article/80183048",
+              "https://www.miyoushe.com/sr/article/80183593",
+              "https://www.miyoushe.com/sr/article/80184760",
+              "https://www.bilibili.com/video/av117766174605717"
+            ],
+            "estimatedAt": "2026-12-12",
+            "lastCheckedAt": "2026-12-12"
+          }
+        },
         {
           "version": "4.7",
           "name": "此刻，将群星付之一笑",
@@ -999,7 +1048,7 @@
               "https://re.bluepoch.com/home/"
             ],
             "estimatedAt": "2026-12-04",
-            "lastCheckedAt": "2026-12-11"
+            "lastCheckedAt": "2026-12-12"
           }
         },
         {
@@ -1210,7 +1259,7 @@
               "https://endfield.hypergryph.com/news/5979"
             ],
             "estimatedAt": "2026-11-22",
-            "lastCheckedAt": "2026-12-11"
+            "lastCheckedAt": "2026-12-12"
           }
         },
         {
@@ -1391,11 +1440,20 @@
           ],
           "dateEstimation": {
             "pending": true,
-            "fields": ["endDate", "banners.0.endDate", "banners.1.endDate", "banners.2.startDate", "banners.3.startDate"],
+            "fields": [
+              "endDate",
+              "banners.0.endDate",
+              "banners.1.endDate",
+              "banners.2.startDate",
+              "banners.3.startDate"
+            ],
             "basis": "版本名与上线日 2026-12-17 为官方明示：官网《1.6版本前瞻特别节目 | 情报回顾》（2026-12-09）正文写「《异环》1.6版本「绯愿的终幕曲」将于12月17日版本更新后开启」，妮夏、绘莉两名新角色出自同篇官方前瞻；官方B站前瞻回顾长图未标注卡池起止时间，官网公告栏亦无1.6版本更新公告，故版本结束日与上半分界均无官方日期。Python 统计该游戏最近可比完整版本 1.2=42、1.3=42、1.4=42、1.5=42 天（公测初期 1.0/1.1 为 35 天短周期已排除），众数 42 天：12-17+42=2027-01-28（周四，与本游戏更新日一致）；上半分界沿用该游戏 42 天版本固定 21 天半程，12-17+21=2027-01-07（周四）。",
-            "sources": ["https://yh.wanmei.com/news/gamebroad/20261209/265463.html", "https://space.bilibili.com/3546636978489848/dynamic"],
+            "sources": [
+              "https://yh.wanmei.com/news/gamebroad/20261209/265463.html",
+              "https://space.bilibili.com/3546636978489848/dynamic"
+            ],
             "estimatedAt": "2026-12-10",
-            "lastCheckedAt": "2026-12-11"
+            "lastCheckedAt": "2026-12-12"
           }
         },
         {
