@@ -1640,6 +1640,20 @@
           "name": "焚尽灰姑娘",
           "startDate": "2026-12-14",
           "endDate": "2027-01-25",
+          "banners": [
+            {
+              "name": "限时剧目「蝼蚁的复仇」",
+              "character": "灰姑娘",
+              "startDate": "2026-12-14",
+              "endDate": "2027-01-04"
+            },
+            {
+              "name": "限时剧目「血色圣像枝头的玫瑰」",
+              "character": "红蔷薇",
+              "startDate": "2027-01-04",
+              "endDate": "2027-01-25"
+            }
+          ],
           "livestream": {
             "version": "1.0",
             "name": "公测前瞻特别节目",
