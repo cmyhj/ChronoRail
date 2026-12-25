@@ -473,6 +473,12 @@
             ],
             "estimatedAt": "2026-11-21",
             "lastCheckedAt": "2026-12-02"
+          },
+          "livestream": {
+            "version": "3.5",
+            "name": "在我们的时代里",
+            "startAt": "2026-12-30T19:30:00+08:00",
+            "officialUrl": "https://live.bilibili.com/32805602"
           }
         },
         {
