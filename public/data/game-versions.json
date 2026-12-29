@@ -1245,6 +1245,46 @@
       "gameName": "明日方舟:终末地",
       "versions": [
         {
+          "version": "2.0",
+          "name": "苍白的终结者",
+          "startDate": "2027-01-07",
+          "endDate": "2027-02-18",
+          "banners": [
+            {
+              "name": "特许寻访「罗德岛的血脉」",
+              "character": "华法琳（6★·突击·灼热）",
+              "startDate": "2027-01-07",
+              "endDate": "2027-01-28"
+            },
+            {
+              "name": "重构寻访「枝上青霆」#1",
+              "character": "庄方宜",
+              "startDate": "2027-01-22",
+              "endDate": "2027-02-12"
+            },
+            {
+              "name": "特许寻访「金绒花的传唱」",
+              "character": "南契（6★·先锋·电磁）",
+              "startDate": "2027-01-28",
+              "endDate": "2027-02-18"
+            }
+          ],
+          "dateEstimation": {
+            "pending": true,
+            "fields": [
+              "endDate"
+            ],
+            "basis": "版本名「苍白的终结者」、开启日及三个角色寻访均来自官方：官方 TapTap 账号 2026-12-29 发布的《周年庆典&2.0版本前瞻特别节目情报》（taptap.cn/moment/887085395395741604）及官方《新版本导览》（endfield.hypergryph.com/version_briefing/latest；官网上线公告 endfield.hypergryph.com/news/8533，2026-12-29）载明 2.0 于 2027-01-07 开启。导览寻访图：特许寻访「罗德岛的血脉」6★华法琳开启时间为「苍白的终结者」版本开启后至 2027/01/28 11:59（服务器时间）；重构寻访「枝上青霆」#1 6★庄方宜 2027/01/22 12:00–2027/02/12 11:59（服务器时间）；特许寻访「金绒花的传唱」6★南契 2027/01/28 12:00–版本更新维护前。官方线上导览资源 version-v2d0.037729.js 的当前版本数据标注南契 gachaTimeByServer.cn.closeTime 为 2027/02/18 06:00（endTimeDisplay=beforeUpdate），loading.timeByServer.cn 的 2.0 窗口为 2027/01/07 07:00:00–2027/02/18 06:00:00；截至检查时官网尚未发布 2.0《版本更新说明》，官方正文仍未以文字明确公布版本结束日，故结束日暂记 2027-02-18（优先采用官方导览维护窗口，不机械按上版长度外推），保留暂估待正式更新说明确认后转正。",
+            "sources": [
+              "https://endfield.hypergryph.com/version_briefing/latest",
+              "https://endfield.hypergryph.com/news/8533",
+              "https://www.taptap.cn/moment/887085395395741604"
+            ],
+            "estimatedAt": "2026-12-30",
+            "lastCheckedAt": "2026-12-30"
+          }
+        },
+        {
           "version": "1.7",
           "name": "穿越甚大蘑境与你相逢",
           "startDate": "2026-11-25",
@@ -1270,19 +1310,19 @@
             }
           ],
           "dateEstimation": {
-            "pending": true,
-            "fields": [
-              "endDate"
-            ],
-            "basis": "版本与卡池均来自官方：《新版本导览》专题页（endfield.hypergryph.com/version_briefing/latest，2026-11-21 公告 cid=5970）载明版本开启 2026/11/25 07:00、加载窗口至 2027/01/07 06:00；2026-11-25 发布的 1.7《版本更新说明》（endfield.hypergryph.com/news/5979）载明小刻特许寻访「锻砧、行囊与蜜糖」至 2026/12/23 11:59、洁尔佩塔重构寻访1 至 2026/12/16 11:59、洛茜重构寻访1 自 2026/12/16 12:00 起至版本更新维护前，并载明限时活动「理智补给」末段 2026/12/31 04:00 - 2027/01/07 04:00（服务器时间），与版本导览 closeTime 一致，故版本结束日暂记 2027-01-07；官方正文仍未以文字公布版本结束日（更新说明只写「版本更新维护前」），保持暂估。",
+            "pending": false,
+            "fields": [],
+            "basis": "原按版本周期暂估的结束日 2027-01-07 已获官方确认：官方 TapTap 账号 2026-12-29 发布的《周年庆典&2.0版本前瞻特别节目情报》（taptap.cn/moment/887085395395741604）明确「2.0版本将于1月7日开启」；官方《新版本导览》（endfield.hypergryph.com/version_briefing/latest；官网上线公告 endfield.hypergryph.com/news/8533，2026-12-29）的当前版本资源标注 2.0 开启时间 2027/01/07 07:00:00，并载明预约及奖励领取截至 2027/01/07 06:00（UTC+8）。按本仓库上一版 endDate = 下一版 startDate 的口径，1.7「穿越甚大蘑境与你相逢」正式记至 2027-01-07。",
             "sources": [
               "https://endfield.hypergryph.com/news/5970",
               "https://endfield.hypergryph.com/version_briefing/latest",
               "https://live.bilibili.com/1921300321",
-              "https://endfield.hypergryph.com/news/5979"
+              "https://endfield.hypergryph.com/news/5979",
+              "https://www.taptap.cn/moment/887085395395741604",
+              "https://endfield.hypergryph.com/news/8533"
             ],
             "estimatedAt": "2026-11-22",
-            "lastCheckedAt": "2026-12-12"
+            "lastCheckedAt": "2026-12-30"
           },
           "livestream": {
             "version": "2.0",
