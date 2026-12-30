@@ -431,6 +431,54 @@
       "gameName": "绝区零",
       "versions": [
         {
+          "version": "3.5",
+          "name": "在我们的时代里",
+          "startDate": "2027-01-13",
+          "endDate": "2027-02-24",
+          "banners": [
+            {
+              "name": "限时频段「塞西莉亚」",
+              "character": "塞西莉亚",
+              "startDate": "2027-01-13",
+              "endDate": "2027-02-03"
+            },
+            {
+              "name": "复刻频段「薇薇安」",
+              "character": "薇薇安",
+              "startDate": "2027-01-13",
+              "endDate": "2027-02-03"
+            },
+            {
+              "name": "限时频段「休琪」",
+              "character": "休琪",
+              "startDate": "2027-02-03",
+              "endDate": "2027-02-24"
+            },
+            {
+              "name": "复刻频段「蕾米埃尔」",
+              "character": "蕾米埃尔",
+              "startDate": "2027-02-03",
+              "endDate": "2027-02-24"
+            }
+          ],
+          "dateEstimation": {
+            "pending": true,
+            "fields": [
+              "endDate"
+            ],
+            "basis": "版本名「在我们的时代里」、上线日及两名新角色来自官方一手信息：绝区零官方B站《3.5版本「在我们的时代里」前瞻特别节目》视频（BV18P2yz3EHj，2026-12-30播出）及官方米游社《3.5版本「在我们的时代里」前瞻讨论活动开启》（article 80615587）均明确版本于2027年1月13日正式上线，视频简介点名全新S级代理人「塞西莉亚」、「休琪」。两期四名角色及精确调频窗口来自同场官方前瞻的《Version 3.5 \"In Our Times\" Special Program | Intel Report》情报总览长图（HoYoLAB官方资讯 post 47993116，2026-12-30，两图 https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/59dd5f9c479d6f2d81c0381824ec077c_5524604329720457128.jpeg 与 https://upload-os-bbs.hoyolab.com/upload/2026/12/30/0/2371abf81a173802f024d910e03c654d_3556762806857804795.jpeg 的 RapidOCR 原文校对）：Phase I（RATE-UP AGENT CECILIA 为新角色，RATE-UP AGENT VIVIAN 为复刻）Signal Search Duration 为「After the update on 2027/01/13 - 2027/02/03 11:59 (server time)」；Phase II（RATE-UP AGENT HUGIE 为新角色，RATE-UP AGENT REMIELLE 为复刻）为「2027/02/03 12:00 - 2027/02/23 14:59 (server time)」。国服既有官方中文名对应：CECILIA=塞西莉亚、HUGIE=休琪（官方国服视频简介），VIVIAN=薇薇安（官方1.7版本更新说明）、REMIELLE=蕾米埃尔（官方3.1版本更新公告）。按本仓绝区零口径，11:59中午截止记当日边界，故上半结束日=下半开始日=2027-02-03；14:59晚间截止记次日，故下半结束日=2027-02-24。仅音擎/武器类UP不记。version.endDate 2027-02-24 为暂估：官方长图只列到第二期频段窗口，尚未明文给出3.5版本结束日；该游戏最近连续6个版本（2.8至3.4）均为42天且周三更新，2027-01-13+42天=2027-02-24（周三），同时第二期官方14:59截止按仓规映射到2027-02-24，周期外推与频段边界互证；待官方更新公告明文确认后转正。",
+            "sources": [
+              "https://www.hoyolab.com/article/47993116",
+              "https://www.bilibili.com/video/BV18P2yz3EHj",
+              "https://www.miyoushe.com/zzz/article/80615587",
+              "https://zenless.hoyoverse.com/zh-cn/news/155604",
+              "https://zenless.hoyoverse.com/zh-cn/news/165414"
+            ],
+            "estimatedAt": "2026-12-31",
+            "lastCheckedAt": "2026-12-31"
+          }
+        },
+        {
           "version": "3.4",
           "name": "长日终尽",
           "startDate": "2026-12-02",
