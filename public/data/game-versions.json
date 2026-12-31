@@ -1820,9 +1820,10 @@
             }
           ],
           "livestream": {
-            "version": "1.0",
-            "startAt": "2026-11-20T19:00:00+08:00",
-            "officialUrl": "https://www.bilibili.com/opus/1270139653314314245"
+            "version": "1.1",
+            "name": "1.1版本特别节目",
+            "startAt": "2027-01-04T18:00:00+08:00",
+            "officialUrl": "https://space.bilibili.com/3546569016085336/dynamic"
           },
           "endDate": "2027-01-05"
         }
