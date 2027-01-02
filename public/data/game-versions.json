@@ -1146,6 +1146,12 @@
             ],
             "estimatedAt": "2026-12-04",
             "lastCheckedAt": "2026-12-12"
+          },
+          "livestream": {
+            "version": "4.3",
+            "name": "何处问海城",
+            "startAt": "2027-01-09T19:00:00+08:00",
+            "officialUrl": "https://space.bilibili.com/1197454103/dynamic"
           }
         },
         {
